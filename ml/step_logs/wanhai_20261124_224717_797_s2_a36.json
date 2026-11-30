@@ -1,0 +1,39 @@
+{
+  "log_id": "wanhai_20261124_224717_797_s2_a36",
+  "site": "wanhai",
+  "challenge_key": "food that is made in a bakery",
+  "challenge_text": "Click on food that is made in a bakery",
+  "step": 2,
+  "attempt": 36,
+  "has_ref_image": true,
+  "is_image_mode": false,
+  "clip_scores": [
+    0.1493,
+    0.8312,
+    0.182,
+    0.6667,
+    0.476,
+    0.0188,
+    0.0636,
+    0.1737,
+    0.0297
+  ],
+  "tile_labels": [
+    "a scone",
+    "a pastry",
+    "a pastry",
+    "cake",
+    "a pastry",
+    "cake",
+    "a bagel",
+    "a pastry",
+    "a donut"
+  ],
+  "clicked_tiles": [
+    2,
+    4,
+    5
+  ],
+  "outcome": "accepted",
+  "score_spread": 0.8124
+}

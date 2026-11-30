@@ -1,0 +1,1128 @@
+{
+  "coffee shop": {
+    "positive": [
+      "coffee beans",
+      "a cup of coffee",
+      "a latte",
+      "an espresso",
+      "a cappuccino",
+      "a donut",
+      "a bagel",
+      "a muffin",
+      "a pastry",
+      "a croissant",
+      "a cookie",
+      "bread",
+      "cake",
+      "a sandwich",
+      "juice",
+      "tea",
+      "a smoothie"
+    ],
+    "negative": [
+      "a hammer",
+      "a wrench",
+      "a screwdriver",
+      "a drill",
+      "scissors",
+      "a spray bottle",
+      "a sponge",
+      "a broom",
+      "a camera",
+      "a phone",
+      "a lamp",
+      "a candle",
+      "a snake",
+      "a stove",
+      "a pan",
+      "a blender",
+      "a car",
+      "a truck",
+      "a helicopter",
+      "a book",
+      "a robot",
+      "a dumbbell",
+      "a yoga mat",
+      "a treadmill"
+    ],
+    "counts": {
+      "a bagel": {
+        "pos": 4,
+        "neg": 25
+      },
+      "a donut": {
+        "pos": 2,
+        "neg": 31
+      },
+      "a smoothie": {
+        "pos": 16,
+        "neg": 26
+      },
+      "cake": {
+        "pos": 4,
+        "neg": 12
+      },
+      "a cookie": {
+        "pos": 6,
+        "neg": 7
+      },
+      "a sandwich": {
+        "pos": 3,
+        "neg": 5
+      },
+      "a croissant": {
+        "pos": 1,
+        "neg": 4
+      },
+      "an espresso": {
+        "pos": 4,
+        "neg": 3
+      },
+      "a cappuccino": {
+        "pos": 0,
+        "neg": 0
+      },
+      "coffee beans": {
+        "pos": 4,
+        "neg": 53
+      },
+      "bread": {
+        "pos": 2,
+        "neg": 8
+      },
+      "a pastry": {
+        "pos": 3,
+        "neg": 25
+      },
+      "juice": {
+        "pos": 6,
+        "neg": 6
+      },
+      "a cup of coffee": {
+        "pos": 2,
+        "neg": 1
+      },
+      "a muffin": {
+        "pos": 4,
+        "neg": 2
+      },
+      "a latte": {
+        "pos": 2,
+        "neg": 3
+      },
+      "tea": {
+        "pos": 3,
+        "neg": 7
+      }
+    }
+  },
+  "gym": {
+    "positive": [
+      "a dumbbell",
+      "a barbell",
+      "a kettlebell",
+      "a resistance band",
+      "a yoga mat",
+      "a medicine ball",
+      "a treadmill",
+      "a weight bench",
+      "a pull-up bar",
+      "a jump rope",
+      "gym weights",
+      "exercise equipment"
+    ],
+    "negative": [
+      "a donut",
+      "bread",
+      "a hammer",
+      "a wrench",
+      "a car",
+      "a truck",
+      "a helicopter",
+      "a bulldozer",
+      "a washing machine",
+      "a dog",
+      "a cat",
+      "a bird",
+      "a flower",
+      "a tree",
+      "a camera",
+      "a phone",
+      "a book",
+      "a sofa",
+      "a table"
+    ],
+    "counts": {
+      "a resistance band": {
+        "pos": 3,
+        "neg": 10
+      },
+      "a dumbbell": {
+        "pos": 11,
+        "neg": 13
+      },
+      "a jump rope": {
+        "pos": 3,
+        "neg": 7
+      },
+      "a barbell": {
+        "pos": 7,
+        "neg": 10
+      },
+      "a yoga mat": {
+        "pos": 4,
+        "neg": 48
+      },
+      "a treadmill": {
+        "pos": 2,
+        "neg": 1
+      },
+      "exercise equipment": {
+        "pos": 7,
+        "neg": 10
+      },
+      "a medicine ball": {
+        "pos": 1,
+        "neg": 2
+      },
+      "a kettlebell": {
+        "pos": 0,
+        "neg": 0
+      }
+    }
+  },
+  "flying animal": {
+    "positive": [
+      "a bird",
+      "an eagle",
+      "a hawk",
+      "a parrot",
+      "a robin",
+      "a seagull",
+      "a hummingbird",
+      "a butterfly",
+      "a bee",
+      "a bat",
+      "a flying insect",
+      "a dragonfly",
+      "a falcon",
+      "a pelican",
+      "a flamingo"
+    ],
+    "negative": [
+      "a dog",
+      "a cat",
+      "a bear",
+      "a rabbit",
+      "a horse",
+      "a cow",
+      "a deer",
+      "a wolf",
+      "a lion",
+      "a fish",
+      "a car",
+      "a bulldozer",
+      "a helicopter",
+      "a flower",
+      "a tree",
+      "a snake",
+      "a turtle",
+      "a frog",
+      "a hamster"
+    ],
+    "counts": {
+      "an eagle": {
+        "pos": 5,
+        "neg": 17
+      },
+      "a falcon": {
+        "pos": 13,
+        "neg": 52
+      },
+      "a hawk": {
+        "pos": 10,
+        "neg": 38
+      },
+      "a bee": {
+        "pos": 9,
+        "neg": 13
+      },
+      "a bat": {
+        "pos": 12,
+        "neg": 20
+      },
+      "a parrot": {
+        "pos": 3,
+        "neg": 3
+      },
+      "a bird": {
+        "pos": 3,
+        "neg": 2
+      },
+      "a flamingo": {
+        "pos": 3,
+        "neg": 1
+      },
+      "a robin": {
+        "pos": 3,
+        "neg": 6
+      },
+      "a butterfly": {
+        "pos": 0,
+        "neg": 0
+      },
+      "a seagull": {
+        "pos": 1,
+        "neg": 0
+      }
+    }
+  },
+  "spray": {
+    "positive": [
+      "a spray bottle",
+      "spray paint",
+      "a can of spray",
+      "an aerosol can",
+      "a garden sprayer"
+    ],
+    "negative": [
+      "a brush",
+      "a roller",
+      "a bucket",
+      "a broom",
+      "a mop"
+    ],
+    "counts": {}
+  },
+  "cost": {
+    "positive": [
+      "a price tag",
+      "a receipt",
+      "a price label",
+      "a cost sign",
+      "a dollar amount",
+      "a cheap item",
+      "a price comparison"
+    ],
+    "negative": [
+      "a person",
+      "a building",
+      "a car",
+      "a tree"
+    ],
+    "counts": {}
+  },
+  "habitat": {
+    "positive": [
+      "a forest",
+      "a jungle",
+      "a desert",
+      "an ocean",
+      "a river",
+      "a lake",
+      "a mountain",
+      "a grassland",
+      "a wetland",
+      "a natural environment",
+      "wildlife habitat"
+    ],
+    "negative": [
+      "a city",
+      "a building",
+      "a road",
+      "a car",
+      "a person"
+    ],
+    "counts": {}
+  },
+  "things that hold drinks": {
+    "positive": [
+      "a cup",
+      "a glass",
+      "a mug",
+      "a water bottle",
+      "a bottle",
+      "a thermos",
+      "a tumbler",
+      "a flask",
+      "a jug",
+      "a pitcher",
+      "a can",
+      "a wine glass",
+      "a beer mug",
+      "a drinking glass",
+      "a mason jar"
+    ],
+    "negative": [
+      "a plate",
+      "a bowl",
+      "a pan",
+      "a sponge",
+      "a candle",
+      "a book",
+      "a hammer",
+      "a screwdriver",
+      "a knife",
+      "a fork",
+      "a spoon",
+      "a wicker basket",
+      "a basket",
+      "a cardboard box",
+      "a wooden cutting board",
+      "a cutting board",
+      "an envelope",
+      "a warehouse shelf",
+      "a shopping bag"
+    ],
+    "counts": {
+      "a photo of things that hold drinks equipment": {
+        "pos": 4,
+        "neg": 15
+      },
+      "a photo of a things that hold drinks object": {
+        "pos": 4,
+        "neg": 15
+      },
+      "a photo showing things that hold drinks": {
+        "pos": 0,
+        "neg": 8
+      },
+      "a photo of a things that hold drinks": {
+        "pos": 4,
+        "neg": 1
+      },
+      "a photo of things that hold drinks": {
+        "pos": 1,
+        "neg": 0
+      },
+      "a glass": {
+        "pos": 25,
+        "neg": 28
+      },
+      "a mug": {
+        "pos": 44,
+        "neg": 70
+      },
+      "a cup": {
+        "pos": 92,
+        "neg": 189
+      },
+      "a can": {
+        "pos": 31,
+        "neg": 65
+      },
+      "a thermos": {
+        "pos": 66,
+        "neg": 75
+      },
+      "a flask": {
+        "pos": 17,
+        "neg": 20
+      },
+      "a pitcher": {
+        "pos": 8,
+        "neg": 16
+      },
+      "a mason jar": {
+        "pos": 29,
+        "neg": 93
+      },
+      "a water bottle": {
+        "pos": 14,
+        "neg": 23
+      },
+      "a wine glass": {
+        "pos": 4,
+        "neg": 1
+      },
+      "a drinking glass": {
+        "pos": 9,
+        "neg": 4
+      },
+      "a bottle": {
+        "pos": 31,
+        "neg": 24
+      },
+      "a jug": {
+        "pos": 6,
+        "neg": 2
+      },
+      "a tumbler": {
+        "pos": 0,
+        "neg": 0
+      },
+      "a beer mug": {
+        "pos": 5,
+        "neg": 4
+      },
+      "a wicker basket": {
+        "pos": 0,
+        "neg": 5
+      },
+      "a warehouse shelf": {
+        "pos": 0,
+        "neg": 33
+      },
+      "an envelope": {
+        "pos": 0,
+        "neg": 104
+      },
+      "a shopping bag": {
+        "pos": 0,
+        "neg": 22
+      },
+      "a cardboard box": {
+        "pos": 0,
+        "neg": 39
+      },
+      "a sponge": {
+        "pos": 0,
+        "neg": 22
+      },
+      "a candle": {
+        "pos": 0,
+        "neg": 19
+      },
+      "a basket": {
+        "pos": 0,
+        "neg": 5
+      },
+      "a plate": {
+        "pos": 0,
+        "neg": 4
+      },
+      "a screwdriver": {
+        "pos": 0,
+        "neg": 5
+      },
+      "a hammer": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a book": {
+        "pos": 0,
+        "neg": 11
+      },
+      "a cutting board": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a wooden cutting board": {
+        "pos": 0,
+        "neg": 2
+      },
+      "a pan": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a fork": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a knife": {
+        "pos": 0,
+        "neg": 1
+      }
+    }
+  },
+  "things you can drink from": {
+    "positive": [
+      "a cup",
+      "a glass",
+      "a mug",
+      "a water bottle",
+      "a bottle",
+      "a thermos",
+      "a tumbler",
+      "a flask",
+      "a jug",
+      "a pitcher",
+      "a can",
+      "a wine glass",
+      "a beer mug",
+      "a drinking glass",
+      "a mason jar"
+    ],
+    "negative": [
+      "a plate",
+      "a bowl",
+      "a pan",
+      "a sponge",
+      "a book",
+      "a hammer",
+      "a screwdriver",
+      "a fork",
+      "a knife",
+      "a wicker basket",
+      "a basket",
+      "a wooden cutting board",
+      "a cutting board",
+      "a cardboard box",
+      "a shopping bag",
+      "a wooden board"
+    ],
+    "counts": {
+      "a spray bottle": {
+        "pos": 4,
+        "neg": 18
+      },
+      "vegetables": {
+        "pos": 0,
+        "neg": 0
+      },
+      "a pot": {
+        "pos": 0,
+        "neg": 5
+      },
+      "bread": {
+        "pos": 1,
+        "neg": 2
+      },
+      "a sponge": {
+        "pos": 1,
+        "neg": 48
+      },
+      "a hammer": {
+        "pos": 1,
+        "neg": 0
+      },
+      "a blender": {
+        "pos": 0,
+        "neg": 0
+      },
+      "a cup of coffee": {
+        "pos": 1,
+        "neg": 1
+      },
+      "a boat": {
+        "pos": 1,
+        "neg": 0
+      },
+      "cake": {
+        "pos": 2,
+        "neg": 1
+      },
+      "eggs": {
+        "pos": 0,
+        "neg": 2
+      },
+      "a candle": {
+        "pos": 0,
+        "neg": 7
+      },
+      "a ball": {
+        "pos": 0,
+        "neg": 1
+      },
+      "an oven": {
+        "pos": 1,
+        "neg": 1
+      },
+      "a stove": {
+        "pos": 0,
+        "neg": 1
+      },
+      "ice cream": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a chair": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a lamp": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a book": {
+        "pos": 0,
+        "neg": 2
+      },
+      "a pan": {
+        "pos": 0,
+        "neg": 5
+      },
+      "a coin": {
+        "pos": 1,
+        "neg": 0
+      },
+      "a boxing glove": {
+        "pos": 1,
+        "neg": 0
+      },
+      "a car": {
+        "pos": 1,
+        "neg": 0
+      },
+      "a mason jar": {
+        "pos": 38,
+        "neg": 224
+      },
+      "a cup": {
+        "pos": 27,
+        "neg": 71
+      },
+      "a bottle": {
+        "pos": 91,
+        "neg": 91
+      },
+      "a drinking glass": {
+        "pos": 8,
+        "neg": 10
+      },
+      "a beer mug": {
+        "pos": 52,
+        "neg": 67
+      },
+      "a mug": {
+        "pos": 55,
+        "neg": 40
+      },
+      "a jug": {
+        "pos": 10,
+        "neg": 38
+      },
+      "a thermos": {
+        "pos": 15,
+        "neg": 15
+      },
+      "a pitcher": {
+        "pos": 3,
+        "neg": 6
+      },
+      "a water bottle": {
+        "pos": 24,
+        "neg": 24
+      },
+      "a glass": {
+        "pos": 7,
+        "neg": 11
+      },
+      "a wine glass": {
+        "pos": 9,
+        "neg": 7
+      },
+      "a can": {
+        "pos": 12,
+        "neg": 10
+      },
+      "a flask": {
+        "pos": 4,
+        "neg": 2
+      },
+      "a wooden cutting board": {
+        "pos": 0,
+        "neg": 78
+      },
+      "a wicker basket": {
+        "pos": 0,
+        "neg": 108
+      },
+      "a shopping bag": {
+        "pos": 0,
+        "neg": 28
+      },
+      "a basket": {
+        "pos": 0,
+        "neg": 9
+      },
+      "a cutting board": {
+        "pos": 0,
+        "neg": 3
+      },
+      "a wooden board": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a plate": {
+        "pos": 0,
+        "neg": 5
+      },
+      "a fork": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a screwdriver": {
+        "pos": 0,
+        "neg": 2
+      },
+      "a cardboard box": {
+        "pos": 0,
+        "neg": 1
+      }
+    }
+  },
+  "food that is made in a bakery": {
+    "positive": [
+      "bread",
+      "a croissant",
+      "a muffin",
+      "a bagel",
+      "a donut",
+      "cake",
+      "a baguette",
+      "a cookie",
+      "a pastry",
+      "a cinnamon roll",
+      "a loaf of bread",
+      "a pie",
+      "a tart",
+      "a scone",
+      "a danish pastry"
+    ],
+    "negative": [
+      "a hammer",
+      "a car",
+      "a camera",
+      "a dog",
+      "a screwdriver",
+      "a phone",
+      "a sponge",
+      "a drill",
+      "a sock",
+      "a boot",
+      "a bicycle",
+      "a spiral notebook",
+      "a notebook",
+      "a notepad",
+      "a mop",
+      "a mop bucket",
+      "a wooden chair",
+      "a chair",
+      "a cleaning mop",
+      "a bucket",
+      "a binder"
+    ],
+    "counts": {
+      "a blender": {
+        "pos": 0,
+        "neg": 4
+      },
+      "bread": {
+        "pos": 8,
+        "neg": 24
+      },
+      "a sponge": {
+        "pos": 0,
+        "neg": 46
+      },
+      "a pan": {
+        "pos": 2,
+        "neg": 2
+      },
+      "a book": {
+        "pos": 0,
+        "neg": 7
+      },
+      "a coin": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a candle": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a yoga mat": {
+        "pos": 1,
+        "neg": 0
+      },
+      "a car": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a pot": {
+        "pos": 1,
+        "neg": 1
+      },
+      "cake": {
+        "pos": 28,
+        "neg": 61
+      },
+      "an oven": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a painting": {
+        "pos": 0,
+        "neg": 1
+      },
+      "salad": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a hammer": {
+        "pos": 0,
+        "neg": 4
+      },
+      "a ball": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a flower": {
+        "pos": 0,
+        "neg": 1
+      },
+      "cleaning supplies": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a snake": {
+        "pos": 1,
+        "neg": 0
+      },
+      "a pastry": {
+        "pos": 38,
+        "neg": 80
+      },
+      "a donut": {
+        "pos": 273,
+        "neg": 283
+      },
+      "a pie": {
+        "pos": 10,
+        "neg": 29
+      },
+      "a croissant": {
+        "pos": 3,
+        "neg": 6
+      },
+      "a bagel": {
+        "pos": 22,
+        "neg": 30
+      },
+      "a muffin": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a scone": {
+        "pos": 5,
+        "neg": 4
+      },
+      "a cookie": {
+        "pos": 6,
+        "neg": 20
+      },
+      "a danish pastry": {
+        "pos": 12,
+        "neg": 6
+      },
+      "a tart": {
+        "pos": 4,
+        "neg": 11
+      },
+      "a cinnamon roll": {
+        "pos": 0,
+        "neg": 10
+      },
+      "a baguette": {
+        "pos": 0,
+        "neg": 0
+      },
+      "a loaf of bread": {
+        "pos": 0,
+        "neg": 0
+      },
+      "a spiral notebook": {
+        "pos": 0,
+        "neg": 62
+      },
+      "a mop": {
+        "pos": 0,
+        "neg": 2
+      },
+      "a notepad": {
+        "pos": 0,
+        "neg": 128
+      },
+      "a notebook": {
+        "pos": 0,
+        "neg": 17
+      },
+      "a mop bucket": {
+        "pos": 0,
+        "neg": 57
+      },
+      "a sock": {
+        "pos": 0,
+        "neg": 8
+      },
+      "a cleaning mop": {
+        "pos": 0,
+        "neg": 53
+      },
+      "a boot": {
+        "pos": 0,
+        "neg": 6
+      },
+      "a camera": {
+        "pos": 0,
+        "neg": 3
+      },
+      "a chair": {
+        "pos": 0,
+        "neg": 1
+      }
+    }
+  },
+  "things with batteries you can charge": {
+    "positive": [
+      "a smartphone",
+      "a laptop",
+      "a tablet",
+      "a wireless headphones",
+      "earbuds",
+      "a smartwatch",
+      "an electric toothbrush",
+      "a camera",
+      "a portable battery",
+      "a power bank",
+      "an electric shaver",
+      "a wireless mouse",
+      "a game controller",
+      "a drone"
+    ],
+    "negative": [
+      "a hammer",
+      "a plate",
+      "a cup",
+      "a candle",
+      "a chair",
+      "a shoe",
+      "a fork",
+      "a glass bottle",
+      "a wrench",
+      "a spanner",
+      "a screwdriver",
+      "a ruler",
+      "a hand tool",
+      "pliers",
+      "a socket wrench",
+      "a wooden chair",
+      "a chair",
+      "a measuring tape",
+      "a wooden ruler"
+    ],
+    "counts": {
+      "a photo of a things with batteries you can charge object": {
+        "pos": 1,
+        "neg": 5
+      },
+      "a photo showing things with batteries you can charge": {
+        "pos": 3,
+        "neg": 5
+      },
+      "a photo of things with batteries you can charge equipment": {
+        "pos": 1,
+        "neg": 0
+      },
+      "a game controller": {
+        "pos": 302,
+        "neg": 349
+      },
+      "a tablet": {
+        "pos": 16,
+        "neg": 37
+      },
+      "a camera": {
+        "pos": 4,
+        "neg": 23
+      },
+      "an electric shaver": {
+        "pos": 5,
+        "neg": 1
+      },
+      "an electric toothbrush": {
+        "pos": 7,
+        "neg": 12
+      },
+      "earbuds": {
+        "pos": 8,
+        "neg": 16
+      },
+      "a smartphone": {
+        "pos": 0,
+        "neg": 16
+      },
+      "a laptop": {
+        "pos": 2,
+        "neg": 10
+      },
+      "a drone": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a smartwatch": {
+        "pos": 2,
+        "neg": 1
+      },
+      "a power bank": {
+        "pos": 0,
+        "neg": 2
+      },
+      "a ruler": {
+        "pos": 0,
+        "neg": 27
+      },
+      "a wooden chair": {
+        "pos": 0,
+        "neg": 103
+      },
+      "a chair": {
+        "pos": 0,
+        "neg": 45
+      },
+      "a measuring tape": {
+        "pos": 0,
+        "neg": 13
+      },
+      "a spanner": {
+        "pos": 0,
+        "neg": 16
+      },
+      "a fork": {
+        "pos": 0,
+        "neg": 23
+      },
+      "a wrench": {
+        "pos": 0,
+        "neg": 57
+      },
+      "a wooden ruler": {
+        "pos": 0,
+        "neg": 102
+      },
+      "a socket wrench": {
+        "pos": 0,
+        "neg": 7
+      },
+      "a candle": {
+        "pos": 0,
+        "neg": 11
+      },
+      "a screwdriver": {
+        "pos": 0,
+        "neg": 5
+      },
+      "a hammer": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a cup": {
+        "pos": 0,
+        "neg": 2
+      },
+      "a hand tool": {
+        "pos": 0,
+        "neg": 1
+      },
+      "pliers": {
+        "pos": 0,
+        "neg": 2
+      },
+      "a plate": {
+        "pos": 0,
+        "neg": 1
+      }
+    }
+  }
+}

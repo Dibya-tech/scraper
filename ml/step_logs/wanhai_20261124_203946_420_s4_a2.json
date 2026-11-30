@@ -1,0 +1,15 @@
+{
+  "log_id": "wanhai_20261124_203946_420_s4_a2",
+  "site": "wanhai",
+  "challenge_key": "food that is made in a bakery",
+  "challenge_text": "Click on food that is made in a bakery",
+  "step": 4,
+  "attempt": 2,
+  "has_ref_image": true,
+  "is_image_mode": null,
+  "clip_scores": null,
+  "tile_labels": null,
+  "clicked_tiles": null,
+  "outcome": null,
+  "score_spread": null
+}

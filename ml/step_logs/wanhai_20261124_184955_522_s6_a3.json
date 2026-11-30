@@ -1,0 +1,37 @@
+{
+  "log_id": "wanhai_20261124_184955_522_s6_a3",
+  "site": "wanhai",
+  "challenge_key": "flying animal",
+  "challenge_text": "Click the flying animal",
+  "step": 6,
+  "attempt": 3,
+  "clip_scores": [
+    0.203,
+    0.7083,
+    0.8023,
+    0.1783,
+    0.2448,
+    0.1924,
+    0.1695,
+    0.0228,
+    0.6336
+  ],
+  "tile_labels": [
+    "a bee",
+    "a hawk",
+    "a falcon",
+    "a bat",
+    "a bat",
+    "a falcon",
+    "a bat",
+    "a bee",
+    "a hawk"
+  ],
+  "clicked_tiles": [
+    2,
+    3,
+    9
+  ],
+  "outcome": "rejected",
+  "score_spread": 0.7795
+}

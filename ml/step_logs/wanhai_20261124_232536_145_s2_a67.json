@@ -1,0 +1,40 @@
+{
+  "log_id": "wanhai_20261124_232536_145_s2_a67",
+  "site": "wanhai",
+  "challenge_key": "things you can drink from",
+  "challenge_text": "Find all the things you can drink from",
+  "step": 2,
+  "attempt": 67,
+  "has_ref_image": true,
+  "is_image_mode": false,
+  "clip_scores": [
+    0.695,
+    0.5901,
+    0.4871,
+    0.0717,
+    0.756,
+    0.7617,
+    0.654,
+    0.5171,
+    0.8116
+  ],
+  "tile_labels": [
+    "a jug",
+    "a mason jar",
+    "a mug",
+    "a beer mug",
+    "a water bottle",
+    "a bottle",
+    "a mason jar",
+    "a jug",
+    "a mason jar"
+  ],
+  "clicked_tiles": [
+    1,
+    5,
+    6,
+    9
+  ],
+  "outcome": "accepted",
+  "score_spread": 0.7399
+}

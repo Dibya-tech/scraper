@@ -1,0 +1,94 @@
+{
+  "coffee shop": {
+    "a donut": {
+      "pos": 30,
+      "neg": 11
+    },
+    "an espresso": {
+      "pos": 1,
+      "neg": 5
+    },
+    "a latte": {
+      "pos": 0,
+      "neg": 7
+    },
+    "a cake": {
+      "pos": 1,
+      "neg": 20
+    },
+    "a cookie": {
+      "pos": 0,
+      "neg": 15
+    },
+    "a bagel": {
+      "pos": 16,
+      "neg": 1
+    },
+    "a pastry": {
+      "pos": 2,
+      "neg": 5
+    },
+    "a croissant": {
+      "pos": 0,
+      "neg": 2
+    },
+    "a coffee drink": {
+      "pos": 0,
+      "neg": 3
+    },
+    "a muffin": {
+      "pos": 0,
+      "neg": 5
+    },
+    "a cup of coffee": {
+      "pos": 1,
+      "neg": 0
+    },
+    "bread": {
+      "pos": 0,
+      "neg": 1
+    }
+  },
+  "gym": {
+    "a barbell": {
+      "pos": 16,
+      "neg": 13
+    },
+    "a resistance band": {
+      "pos": 3,
+      "neg": 20
+    },
+    "a yoga mat": {
+      "pos": 40,
+      "neg": 16
+    },
+    "a dumbbell": {
+      "pos": 9,
+      "neg": 21
+    },
+    "exercise equipment": {
+      "pos": 2,
+      "neg": 21
+    },
+    "weights": {
+      "pos": 0,
+      "neg": 2
+    },
+    "a jump rope": {
+      "pos": 1,
+      "neg": 2
+    },
+    "a kettlebell": {
+      "pos": 0,
+      "neg": 2
+    },
+    "a gym machine": {
+      "pos": 0,
+      "neg": 1
+    },
+    "a treadmill": {
+      "pos": 0,
+      "neg": 2
+    }
+  }
+}

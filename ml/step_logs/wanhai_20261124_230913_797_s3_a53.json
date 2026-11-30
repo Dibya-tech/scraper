@@ -1,0 +1,40 @@
+{
+  "log_id": "wanhai_20261124_230913_797_s3_a53",
+  "site": "wanhai",
+  "challenge_key": "things that hold drinks",
+  "challenge_text": "Find things that hold drinks",
+  "step": 3,
+  "attempt": 53,
+  "has_ref_image": false,
+  "is_image_mode": false,
+  "clip_scores": [
+    0.0671,
+    0.1377,
+    0.114,
+    0.8281,
+    0.4118,
+    0.1476,
+    0.1057,
+    0.3844,
+    0.5372
+  ],
+  "tile_labels": [
+    "a thermos",
+    "a glass",
+    "a cup",
+    "a thermos",
+    "a bottle",
+    "a flask",
+    "a can",
+    "a cup",
+    "a bottle"
+  ],
+  "clicked_tiles": [
+    4,
+    5,
+    8,
+    9
+  ],
+  "outcome": "rejected",
+  "score_spread": 0.761
+}

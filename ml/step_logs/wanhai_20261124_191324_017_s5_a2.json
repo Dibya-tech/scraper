@@ -1,0 +1,37 @@
+{
+  "log_id": "wanhai_20261124_191324_017_s5_a2",
+  "site": "wanhai",
+  "challenge_key": null,
+  "challenge_text": "Find all the things you can drink from",
+  "step": 5,
+  "attempt": 2,
+  "clip_scores": [
+    0.2505,
+    0.3668,
+    0.7638,
+    0.679,
+    0.2852,
+    0.2678,
+    0.0042,
+    0.8001,
+    0.0267
+  ],
+  "tile_labels": [
+    "eggs",
+    "a candle",
+    "a spray bottle",
+    "a sponge",
+    "bread",
+    "a stove",
+    "a cup of coffee",
+    "a spray bottle",
+    "a cup of coffee"
+  ],
+  "clicked_tiles": [
+    3,
+    4,
+    8
+  ],
+  "outcome": "rejected",
+  "score_spread": 0.7959
+}

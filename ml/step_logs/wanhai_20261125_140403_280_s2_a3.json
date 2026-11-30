@@ -1,0 +1,41 @@
+{
+  "log_id": "wanhai_20261125_140403_280_s2_a3",
+  "site": "wanhai",
+  "challenge_key": "food that is made in a bakery",
+  "challenge_text": "Click on food that is made in a bakery",
+  "step": 2,
+  "attempt": 3,
+  "has_ref_image": true,
+  "is_image_mode": false,
+  "clip_scores": [
+    -0.069,
+    -0.0536,
+    0.0955,
+    -0.0387,
+    0.0818,
+    0.0575,
+    0.0732,
+    -0.0276,
+    -0.0218
+  ],
+  "tile_labels": [
+    "a spiral notebook",
+    "a notepad",
+    "a donut",
+    "a cleaning mop",
+    "a donut",
+    "a donut",
+    "a donut",
+    "a notepad",
+    "a mop bucket"
+  ],
+  "clicked_tiles": [
+    3,
+    5,
+    6,
+    7
+  ],
+  "outcome": "accepted",
+  "score_spread": 0.1645,
+  "label_version": 2
+}

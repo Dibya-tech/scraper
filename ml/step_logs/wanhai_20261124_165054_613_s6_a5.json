@@ -1,0 +1,13 @@
+{
+  "log_id": "wanhai_20261124_165054_613_s6_a5",
+  "site": "wanhai",
+  "challenge_key": "gym",
+  "challenge_text": "Click on things in a gym",
+  "step": 6,
+  "attempt": 5,
+  "clip_scores": null,
+  "tile_labels": null,
+  "clicked_tiles": null,
+  "outcome": null,
+  "score_spread": null
+}

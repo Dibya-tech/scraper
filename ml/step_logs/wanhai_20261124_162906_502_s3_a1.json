@@ -1,0 +1,38 @@
+{
+  "log_id": "wanhai_20261124_162906_502_s3_a1",
+  "site": "wanhai",
+  "challenge_key": "coffee shop",
+  "challenge_text": "Select things you can buy at a coffee shop",
+  "step": 3,
+  "attempt": 1,
+  "clip_scores": [
+    0.6428,
+    0.7023,
+    0.8349,
+    0.7161,
+    0.8904,
+    0.77,
+    0.7245,
+    0.7226,
+    0.8321
+  ],
+  "tile_labels": [
+    "a candle",
+    "a wrench",
+    "coffee beans",
+    "scissors",
+    "coffee beans",
+    "scissors",
+    "a hammer",
+    "a candle",
+    "coffee beans"
+  ],
+  "clicked_tiles": [
+    3,
+    5,
+    6,
+    9
+  ],
+  "outcome": "rejected",
+  "score_spread": 0.2476
+}

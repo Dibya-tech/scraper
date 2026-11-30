@@ -1,0 +1,39 @@
+{
+  "log_id": "wanhai_20261124_162856_152_s2_a1",
+  "site": "wanhai",
+  "challenge_key": "coffee shop",
+  "challenge_text": "Click on what you can buy at a coffee shop",
+  "step": 2,
+  "attempt": 1,
+  "clip_scores": [
+    -0.0188,
+    -0.0575,
+    -0.0545,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.08,
+    0.0
+  ],
+  "tile_labels": [
+    "a cup of coffee",
+    "a camera",
+    "a camera",
+    "a camera",
+    "a donut",
+    "a camera",
+    "a donut",
+    "a bagel",
+    "a camera"
+  ],
+  "clicked_tiles": [
+    4,
+    5,
+    6,
+    7,
+    9
+  ],
+  "outcome": "accepted",
+  "score_spread": 0.08
+}

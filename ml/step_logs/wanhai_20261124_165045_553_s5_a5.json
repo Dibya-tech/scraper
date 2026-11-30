@@ -1,0 +1,37 @@
+{
+  "log_id": "wanhai_20261124_165045_553_s5_a5",
+  "site": "wanhai",
+  "challenge_key": "gym",
+  "challenge_text": "Click on things in a gym",
+  "step": 5,
+  "attempt": 5,
+  "clip_scores": [
+    -0.0483,
+    -0.0742,
+    -0.0557,
+    0.0,
+    -0.0795,
+    0.0,
+    -0.0671,
+    -0.0502,
+    0.0
+  ],
+  "tile_labels": [
+    "a barbell",
+    "a kettlebell",
+    "a barbell",
+    "a dumbbell",
+    "a dumbbell",
+    "a yoga mat",
+    "a resistance band",
+    "a dumbbell",
+    "a yoga mat"
+  ],
+  "clicked_tiles": [
+    4,
+    6,
+    9
+  ],
+  "outcome": "rejected",
+  "score_spread": 0.0795
+}

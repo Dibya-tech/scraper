@@ -1,0 +1,42 @@
+{
+  "log_id": "wanhai_20261124_190510_076_s5_a1",
+  "site": "wanhai",
+  "challenge_key": "things that hold drinks",
+  "challenge_text": "Find things that hold drinks",
+  "step": 5,
+  "attempt": 1,
+  "clip_scores": [
+    0.4472,
+    0.475,
+    0.624,
+    0.9187,
+    0.0417,
+    0.4721,
+    0.681,
+    0.3453,
+    0.539
+  ],
+  "tile_labels": [
+    "a photo of things that hold drinks equipment",
+    "a photo of a things that hold drinks object",
+    "a photo of a things that hold drinks object",
+    "a photo of things that hold drinks equipment",
+    "a photo of things that hold drinks equipment",
+    "a photo showing things that hold drinks",
+    "a photo of a things that hold drinks object",
+    "a photo showing things that hold drinks",
+    "a photo showing things that hold drinks"
+  ],
+  "clicked_tiles": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+  ],
+  "outcome": "rejected",
+  "score_spread": 0.877
+}

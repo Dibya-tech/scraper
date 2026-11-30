@@ -1,0 +1,41 @@
+{
+  "log_id": "wanhai_20261124_191545_230_s10_a2",
+  "site": "wanhai",
+  "challenge_key": "things with batteries you can charge",
+  "challenge_text": "Tap on things with batteries you can charge",
+  "step": 10,
+  "attempt": 2,
+  "clip_scores": [
+    0.2138,
+    0.2275,
+    0.2551,
+    0.0145,
+    0.0212,
+    0.2646,
+    0.1789,
+    0.1391,
+    0.8159
+  ],
+  "tile_labels": [
+    "a photo of a things with batteries you can charge object",
+    "a photo showing things with batteries you can charge",
+    "a photo showing things with batteries you can charge",
+    "a photo showing things with batteries you can charge",
+    "a photo of a things with batteries you can charge object",
+    "a photo showing things with batteries you can charge",
+    "a photo showing things with batteries you can charge",
+    "a photo of a things with batteries you can charge object",
+    "a photo of things with batteries you can charge equipment"
+  ],
+  "clicked_tiles": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9
+  ],
+  "outcome": "accepted",
+  "score_spread": 0.8014
+}

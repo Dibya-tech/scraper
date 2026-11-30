@@ -1,0 +1,44 @@
+{
+  "log_id": "wanhai_20261124_201633_082_s7_a1",
+  "site": "wanhai",
+  "challenge_key": "things with batteries you can charge",
+  "challenge_text": "Tap on things with batteries you can charge",
+  "step": 7,
+  "attempt": 1,
+  "has_ref_image": false,
+  "is_image_mode": false,
+  "clip_scores": [
+    0.7802,
+    0.7358,
+    0.3487,
+    0.3833,
+    0.8047,
+    0.8054,
+    0.5154,
+    0.4089,
+    0.0303
+  ],
+  "tile_labels": [
+    "a game controller",
+    "a game controller",
+    "a game controller",
+    "a tablet",
+    "a game controller",
+    "a game controller",
+    "a game controller",
+    "a tablet",
+    "a camera"
+  ],
+  "clicked_tiles": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "outcome": "rejected",
+  "score_spread": 0.7751
+}

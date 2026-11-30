@@ -1,0 +1,15 @@
+{
+  "log_id": "wanhai_20261125_000831_292_s4_a98",
+  "site": "wanhai",
+  "challenge_key": "things with batteries you can charge",
+  "challenge_text": "Tap on things with batteries you can charge",
+  "step": 4,
+  "attempt": 98,
+  "has_ref_image": false,
+  "is_image_mode": null,
+  "clip_scores": null,
+  "tile_labels": null,
+  "clicked_tiles": null,
+  "outcome": null,
+  "score_spread": null
+}
