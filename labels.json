@@ -580,7 +580,7 @@
       },
       "a sponge": {
         "pos": 1,
-        "neg": 95
+        "neg": 96
       },
       "a hammer": {
         "pos": 1,
@@ -663,7 +663,7 @@
         "neg": 78
       },
       "a bottle": {
-        "pos": 178,
+        "pos": 182,
         "neg": 100
       },
       "a drinking glass": {
@@ -671,11 +671,11 @@
         "neg": 10
       },
       "a beer mug": {
-        "pos": 133,
+        "pos": 135,
         "neg": 72
       },
       "a mug": {
-        "pos": 68,
+        "pos": 69,
         "neg": 40
       },
       "a jug": {
@@ -691,7 +691,7 @@
         "neg": 7
       },
       "a water bottle": {
-        "pos": 26,
+        "pos": 27,
         "neg": 25
       },
       "a glass": {
@@ -712,7 +712,7 @@
       },
       "a wooden cutting board": {
         "pos": 0,
-        "neg": 186
+        "neg": 189
       },
       "a wicker basket": {
         "pos": 0,
@@ -724,11 +724,11 @@
       },
       "a basket": {
         "pos": 0,
-        "neg": 10
+        "neg": 13
       },
       "a cutting board": {
         "pos": 0,
-        "neg": 9
+        "neg": 11
       },
       "a wooden board": {
         "pos": 0,
@@ -748,7 +748,7 @@
       },
       "a cardboard box": {
         "pos": 0,
-        "neg": 3
+        "neg": 4
       }
     }
   },
