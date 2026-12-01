@@ -98,13 +98,16 @@ _clip_tokenizer  = None
 def _load_clip():
     global _clip_model, _clip_preprocess, _clip_tokenizer
     if _clip_model is None:
-        logger.info("[STAGE1]: Loading CLIP ViT-B/32 (first run downloads ~350 MB)…")
+        # Choose model: ViT-L-14 for better accuracy (slower), ViT-B-32 for speed (faster)
+        model_name = "ViT-L-14"
+        pretrained_weights = "laion2b_s32b_b82k"
+        logger.info(f"[STAGE1]: Loading CLIP {model_name} ({pretrained_weights}) (first run downloads ~600 MB)…")
         _clip_model, _, _clip_preprocess = open_clip.create_model_and_transforms(
-            "ViT-B-32-quickgelu", pretrained="openai"
+            model_name, pretrained=pretrained_weights
         )
         _clip_model.eval()
-        _clip_tokenizer = open_clip.get_tokenizer("ViT-B-32-quickgelu")
-        logger.info("[STAGE1]: CLIP ViT-B/32 ready.")
+        _clip_tokenizer = open_clip.get_tokenizer(model_name)
+        logger.info(f"[STAGE1]: CLIP {model_name} ready.")
 
 
 # ── Label datalake — loaded from disk, updated by feedback ───────────────────
@@ -290,6 +293,7 @@ def clip_score_tiles(tile_pils: list, challenge_text: str, ref_pil=None) -> tupl
 
     # For curated challenge types, text-image contrastive scoring is more reliable
     # than image-image similarity (e.g. bears and eagles look similar to a bird ref img).
+    # ViT-L-14 is more sensitive to these distinctions, so text-image mode shines here.
     _label_key_check = _match_challenge_key(challenge_text)
     if ref_pil is not None and _label_key_check in _TEXT_PREFERRED_KEYS:
         logger.info(f"[CLIP MODE]: overriding to text-image for '{_label_key_check}' (curated labels preferred)")
