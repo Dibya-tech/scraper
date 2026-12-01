@@ -1,5 +1,5 @@
-pip install open_clip_torch playwright python-dotenv torch requests ollama pillow
-python -m playwright install chromium
+pip install open_clip_torch playwright python-dotenv torch requests ollama pillow pandas beautifulsoup4 playwright seleniumbase
+playwright install chromium
 
 ollama pull qwen2.5:14b
 ollama pull qwen2.5vl:7b

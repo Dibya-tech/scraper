@@ -1,0 +1,40 @@
+{
+  "log_id": "wanhai_20261130_194207_612_s4_a1",
+  "site": "wanhai",
+  "challenge_key": "things with batteries you can charge",
+  "challenge_text": "Tap on things with batteries you can charge",
+  "step": 4,
+  "attempt": 1,
+  "has_ref_image": false,
+  "is_image_mode": false,
+  "clip_scores": [
+    -0.0652,
+    -0.1276,
+    0.0289,
+    -0.1147,
+    -0.0491,
+    -0.126,
+    -0.0671,
+    0.0768,
+    0.0826
+  ],
+  "tile_labels": [
+    "a wrench",
+    "a wooden chair",
+    "a game controller",
+    "a wooden chair",
+    "a wrench",
+    "a wooden chair",
+    "a wrench",
+    "a game controller",
+    "a game controller"
+  ],
+  "clicked_tiles": [
+    3,
+    8,
+    9
+  ],
+  "outcome": "accepted",
+  "score_spread": 0.2102,
+  "label_version": 2
+}

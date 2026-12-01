@@ -1,0 +1,41 @@
+{
+  "log_id": "wanhai_20261130_195229_150_s2_a1",
+  "site": "wanhai",
+  "challenge_key": "things you can drink from",
+  "challenge_text": "Find all the things you can drink from",
+  "step": 2,
+  "attempt": 1,
+  "has_ref_image": true,
+  "is_image_mode": false,
+  "clip_scores": [
+    -0.0039,
+    0.0518,
+    -0.0604,
+    -0.0506,
+    -0.0496,
+    0.0238,
+    0.0648,
+    0.0623,
+    -0.0733
+  ],
+  "tile_labels": [
+    "a sponge",
+    "a bottle",
+    "a wicker basket",
+    "a wicker basket",
+    "a wicker basket",
+    "a bottle",
+    "a beer mug",
+    "a bottle",
+    "a wicker basket"
+  ],
+  "clicked_tiles": [
+    2,
+    6,
+    7,
+    8
+  ],
+  "outcome": "accepted",
+  "score_spread": 0.1381,
+  "label_version": 2
+}
