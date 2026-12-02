@@ -54,12 +54,22 @@ def _load_clip():
 def _embed_tiles(model, preprocess, tile_pils: list) -> np.ndarray:
     """Return (N, 768) float32 array of L2-normalised CLIP embeddings."""
     embeddings = []
-    for pil in tile_pils:
-        t = preprocess(pil).unsqueeze(0)
-        with torch.no_grad():
-            feat = model.encode_image(t)
-            feat = feat / feat.norm(dim=-1, keepdim=True)
-        embeddings.append(feat.squeeze(0).cpu().numpy().astype(np.float32))
+    batch_size = 8
+    for batch_start in range(0, len(tile_pils), batch_size):
+        batch_end = min(batch_start + batch_size, len(tile_pils))
+        batch_pils = tile_pils[batch_start:batch_end]
+        try:
+            with torch.no_grad():
+                for pil in batch_pils:
+                    t = preprocess(pil).unsqueeze(0)
+                    feat = model.encode_image(t)
+                    feat = feat / feat.norm(dim=-1, keepdim=True)
+                    embeddings.append(feat.squeeze(0).cpu().numpy().astype(np.float32))
+            if batch_end % 50 == 0 or batch_end == len(tile_pils):
+                print(f"  [Embedded {batch_end}/{len(tile_pils)} tiles]", flush=True)
+        except Exception as e:
+            print(f"  [ERROR in batch {batch_start}-{batch_end}]: {e}", flush=True)
+            raise
     return np.stack(embeddings) if embeddings else np.empty((0, CLIP_DIM), np.float32)
 
 
