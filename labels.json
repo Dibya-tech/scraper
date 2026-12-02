@@ -659,11 +659,11 @@
         "neg": 226
       },
       "a cup": {
-        "pos": 29,
+        "pos": 31,
         "neg": 78
       },
       "a bottle": {
-        "pos": 182,
+        "pos": 185,
         "neg": 100
       },
       "a drinking glass": {
@@ -671,7 +671,7 @@
         "neg": 10
       },
       "a beer mug": {
-        "pos": 135,
+        "pos": 136,
         "neg": 72
       },
       "a mug": {
@@ -712,7 +712,7 @@
       },
       "a wooden cutting board": {
         "pos": 0,
-        "neg": 189
+        "neg": 191
       },
       "a wicker basket": {
         "pos": 0,
@@ -720,19 +720,19 @@
       },
       "a shopping bag": {
         "pos": 0,
-        "neg": 63
+        "neg": 65
       },
       "a basket": {
         "pos": 0,
-        "neg": 13
+        "neg": 19
       },
       "a cutting board": {
         "pos": 0,
-        "neg": 11
+        "neg": 12
       },
       "a wooden board": {
         "pos": 0,
-        "neg": 3
+        "neg": 4
       },
       "a plate": {
         "pos": 0,

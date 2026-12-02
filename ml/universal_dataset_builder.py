@@ -5,10 +5,10 @@ The universal classifier answers one question for ANY challenge type:
     "Does this tile match the challenge query?"
 
 Feature vector per sample:
-    tile_emb  (512)  — CLIP image embedding of the tile
-    query_emb (512)  — CLIP embedding of challenge text or reference image
-    product   (512)  — elementwise tile_emb * query_emb (interaction features)
-    Total: 1536 dimensions
+    tile_emb  (768)  — CLIP image embedding of the tile (ViT-L-14)
+    query_emb (768)  — CLIP embedding of challenge text or reference image
+    product   (768)  — elementwise tile_emb * query_emb (interaction features)
+    Total: 2304 dimensions
 
 Sources of training data:
   1. External datasets (from external_data_importer.py)
@@ -34,6 +34,12 @@ for _dll in ("msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll"):
 import torch
 import open_clip
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 from .config import (STEP_LOGS_DIR, EXTERNAL_DATA_DIR, UNIVERSAL_DATASET_PATH,
                      CLIP_DIM, FEATURE_DIM)
 from .tile_extractor import extract_tiles_from_file
@@ -46,12 +52,12 @@ _model = _tokenizer = _preprocess = None
 def _load_clip():
     global _model, _tokenizer, _preprocess
     if _model is None:
-        print("[UNIDATA]: Loading CLIP ViT-B/32…")
+        print("[UNIDATA]: Loading CLIP ViT-L-14…")
         _model, _, _preprocess = open_clip.create_model_and_transforms(
-            "ViT-B-32", pretrained="openai"
+            "ViT-L-14", pretrained="laion2b_s32b_b82k"
         )
         _model.eval()
-        _tokenizer = open_clip.get_tokenizer("ViT-B-32")
+        _tokenizer = open_clip.get_tokenizer("ViT-L-14")
         print("[UNIDATA]: CLIP ready.")
 
 

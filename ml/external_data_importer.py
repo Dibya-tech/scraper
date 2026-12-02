@@ -32,6 +32,12 @@ import torch
 import open_clip
 from PIL import Image
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 from .config import EXTERNAL_DATA_DIR, CLIP_DIM
 
 # ── Dataset definitions ───────────────────────────────────────────────────────
@@ -63,16 +69,16 @@ _preprocess = None
 def _load_clip():
     global _model, _preprocess
     if _model is None:
-        print("[IMPORT]: Loading CLIP ViT-B/32…")
+        print("[IMPORT]: Loading CLIP ViT-L-14…")
         _model, _, _preprocess = open_clip.create_model_and_transforms(
-            "ViT-B-32", pretrained="openai"
+            "ViT-L-14", pretrained="laion2b_s32b_b82k"
         )
         _model.eval()
         print("[IMPORT]: CLIP ready.")
 
 
 def embed_image(pil_img) -> np.ndarray:
-    """Return 512-dim L2-normalised CLIP embedding for one PIL image."""
+    """Return 768-dim L2-normalised CLIP embedding for one PIL image (ViT-L-14)."""
     t = _preprocess(pil_img).unsqueeze(0)
     with torch.no_grad():
         f = _model.encode_image(t)

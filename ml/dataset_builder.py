@@ -31,6 +31,12 @@ for _dll in ("msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll"):
 import torch
 import open_clip
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 from .config import STEP_LOGS_DIR, DATASETS_DIR, CLIP_DIM
 from .tile_extractor import extract_tiles_from_file
 

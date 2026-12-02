@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python -m py_compile wanhai_scraper.py; if \\($?\\) { \"✓ compiles\" })",
+      "PowerShell(pip install -r requirements.txt 2>&1)",
+      "PowerShell(\\(Get-Process python -ErrorAction SilentlyContinue | Measure-Object\\).Count | ForEach-Object { \"python procs: $_\" }; \\(Get-Process pip -ErrorAction SilentlyContinue | Measure-Object\\).Count | ForEach-Object { \"pip procs: $_\" })",
+      "PowerShell(\"python procs: $\\(\\(Get-Process python -ErrorAction SilentlyContinue | Measure-Object\\).Count\\)\"; if \\(Test-Path test_vit_l14.log\\) { \"test_vit_l14.log size: $\\(\\(Get-Item test_vit_l14.log\\).Length\\) bytes\"; Get-Content test_vit_l14.log -Tail 30 } else { \"test log not yet created\" })"
+    ]
+  }
+}
