@@ -62,6 +62,8 @@ import open_clip
 # ML pipeline — step logging + trained-classifier inference (optional, falls back gracefully)
 try:
     from ml import save_step_log, finalize_step_log, predict_from_embeddings, is_trained
+    from ml.dataset_builder import build_datasets
+    from ml.trainer import train_all
     _ML_AVAILABLE = True
 except ImportError:
     _ML_AVAILABLE = False
@@ -69,6 +71,8 @@ except ImportError:
     def finalize_step_log(*a, **kw): pass
     def predict_from_embeddings(*a, **kw): return None
     def is_trained(*a, **kw): return False
+    def build_datasets(*a, **kw): return {}
+    def train_all(*a, **kw): return []
 
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -1574,7 +1578,42 @@ def _write_csv(csv_path: str, results: list) -> None:
         writer.writerows(results)
 
 
-def run_batch(input_path: str = "bl_num.txt", out_dir: str = "output") -> None:
+def run_training_pipeline() -> None:
+    """Run dataset builder and trainer after batch completes."""
+    logger.info("\n" + "="*60)
+    logger.info("TRAINING PIPELINE — Building datasets and training classifiers")
+    logger.info("="*60)
+
+    try:
+        # Step 1: Build datasets from step logs
+        logger.info("\n[TRAIN STEP 1]: Building datasets from step logs…")
+        dataset_results = build_datasets()
+        if dataset_results:
+            logger.info(f"[DATASETS BUILT]: {len(dataset_results)} challenge types")
+            for key, count in dataset_results.items():
+                logger.info(f"  - '{key}': +{count} samples")
+        else:
+            logger.warning("[DATASETS]: No new datasets built — not enough step logs collected yet.")
+            return
+
+        # Step 2: Train classifiers
+        logger.info("\n[TRAIN STEP 2]: Training classifiers…")
+        trained_keys = train_all()
+        if trained_keys:
+            logger.info(f"[CLASSIFIERS TRAINED]: {len(trained_keys)} models")
+            for key in trained_keys:
+                logger.info(f"  - '{key}'")
+            logger.info("\n✓ Training complete! Trained models will be used in next scrape run.")
+        else:
+            logger.warning("[TRAIN]: No classifiers trained — datasets lack sufficient samples per class.")
+            logger.info(f"   (Need >= 10 samples per class; build more step logs by running more scrapes)")
+
+    except Exception as e:
+        logger.error(f"[TRAIN ERROR]: {e}")
+        logger.warning("Training pipeline failed, but scraping succeeded. Continuing.")
+
+
+def run_batch(input_path: str = "bl_num.txt", out_dir: str = "output", enable_training: bool = False) -> None:
     if not os.path.exists(input_path):
         logger.error(f"Input file not found: {input_path}")
         return
@@ -1635,6 +1674,10 @@ def run_batch(input_path: str = "bl_num.txt", out_dir: str = "output") -> None:
         f"CSV: {csv_path}\n{'='*60}"
     )
 
+    # Run training pipeline if enabled
+    if enable_training:
+        run_training_pipeline()
+
 
 if __name__ == "__main__":
     import sys
@@ -1643,7 +1686,17 @@ if __name__ == "__main__":
         # Single BL mode: python wanhai_scraper.py 025G700424
         asyncio.run(scrape_wanhai_bl_single(sys.argv[1]))
     else:
-        # Batch mode: python wanhai_scraper.py  OR  python wanhai_scraper.py batch
+        # Batch mode: python wanhai_scraper.py [batch] [input] [output] [Train=YES]
+        # Examples:
+        #   python wanhai_scraper.py                    # batch mode, default files
+        #   python wanhai_scraper.py batch              # explicit batch
+        #   python wanhai_scraper.py batch bl.txt out   # custom input/output
+        #   python wanhai_scraper.py batch bl.txt out Train=YES  # batch + train after
         input_file = sys.argv[2] if len(sys.argv) > 2 else "bl_num.txt"
         output_dir = sys.argv[3] if len(sys.argv) > 3 else "output"
-        run_batch(input_file, output_dir)
+        enable_training = any(arg.lower() == "train=yes" for arg in sys.argv[4:])
+
+        if enable_training:
+            logger.info("[CLI ARG]: Training enabled after batch completes")
+
+        run_batch(input_file, output_dir, enable_training=enable_training)

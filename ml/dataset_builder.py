@@ -7,7 +7,7 @@ Usage:
 
 For each challenge_key with enough finalized logs, this script:
   1. Loads each step_log PNG and slices it into 9 tiles.
-  2. Gets the CLIP ViT-B/32 embedding for every tile.
+  2. Gets the CLIP ViT-L-14 embedding for every tile.
   3. Assigns a weak label per tile:
        accepted step  →  clicked tile  = positive (1)
                          unclicked     = negative (0)
@@ -36,9 +36,9 @@ from .tile_extractor import extract_tiles_from_file
 
 
 def _load_clip():
-    print("[DATASET]: Loading CLIP ViT-B/32…")
+    print("[DATASET]: Loading CLIP ViT-L-14…")
     model, _, preprocess = open_clip.create_model_and_transforms(
-        "ViT-B-32", pretrained="openai"
+        "ViT-L-14", pretrained="laion2b_s32b_b82k"
     )
     model.eval()
     print("[DATASET]: CLIP ready.")
@@ -46,7 +46,7 @@ def _load_clip():
 
 
 def _embed_tiles(model, preprocess, tile_pils: list) -> np.ndarray:
-    """Return (N, 512) float32 array of L2-normalised CLIP embeddings."""
+    """Return (N, 768) float32 array of L2-normalised CLIP embeddings."""
     embeddings = []
     for pil in tile_pils:
         t = preprocess(pil).unsqueeze(0)
