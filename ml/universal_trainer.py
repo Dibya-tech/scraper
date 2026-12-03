@@ -12,6 +12,7 @@ Usage:
 """
 import os
 import sys
+import shutil
 import pickle
 import numpy as np
 
@@ -63,7 +64,7 @@ def train_universal() -> bool:
         )),
     ])
 
-    print("[TRAIN]: Fitting MLP(512→128→1)…")
+    print("[TRAIN]: Fitting MLP(512-128-1)...")
     pipe.fit(X_train, y_train)
 
     probs = pipe.predict_proba(X_val)[:, 1]
@@ -72,6 +73,9 @@ def train_universal() -> bool:
     print(f"[TRAIN]: Val ROC-AUC = {auc:.4f}")
     print(classification_report(y_val, preds, target_names=["no-match", "match"]))
 
+    if os.path.exists(UNIVERSAL_MODEL_PATH):
+        shutil.copy2(UNIVERSAL_MODEL_PATH, UNIVERSAL_MODEL_PATH.replace(".pkl", ".prev.pkl"))
+
     with open(UNIVERSAL_MODEL_PATH, "wb") as f:
         pickle.dump({
             "model":   pipe,
@@ -79,7 +83,7 @@ def train_universal() -> bool:
             "n_neg":   neg,
             "val_auc": auc,
         }, f)
-    print(f"[TRAIN]: Universal model saved → {UNIVERSAL_MODEL_PATH}")
+    print(f"[TRAIN]: Universal model saved -> {UNIVERSAL_MODEL_PATH}")
     return True
 
 

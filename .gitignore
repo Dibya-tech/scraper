@@ -14,3 +14,7 @@ __pycache__/
 *.pyo
 
 
+
+# Generated ML artifacts
+ml/datasets/universal_embed_cache.pkl
+ml/models/*.prev.pkl

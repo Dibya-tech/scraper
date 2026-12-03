@@ -62,8 +62,8 @@ import open_clip
 # ML pipeline — step logging + trained-classifier inference (optional, falls back gracefully)
 try:
     from ml import save_step_log, finalize_step_log, predict_from_embeddings, is_trained
-    from ml.dataset_builder import build_datasets
-    from ml.trainer import train_all
+    from ml.universal_dataset_builder import build_universal_dataset
+    from ml.universal_trainer import train_universal
     _ML_AVAILABLE = True
 except ImportError:
     _ML_AVAILABLE = False
@@ -71,8 +71,8 @@ except ImportError:
     def finalize_step_log(*a, **kw): pass
     def predict_from_embeddings(*a, **kw): return None
     def is_trained(*a, **kw): return False
-    def build_datasets(*a, **kw): return {}
-    def train_all(*a, **kw): return []
+    def build_universal_dataset(*a, **kw): return 0
+    def train_universal(*a, **kw): return False
 
 try:
     from ml.label_drafter import draft_labels
@@ -1636,34 +1636,24 @@ def _write_csv(csv_path: str, results: list) -> None:
 
 
 def run_training_pipeline() -> None:
-    """Run dataset builder and trainer after batch completes."""
+    """Rebuild the universal dataset from accepted step logs and retrain universal_classifier.pkl."""
     logger.info("\n" + "="*60)
-    logger.info("TRAINING PIPELINE — Building datasets and training classifiers")
+    logger.info("TRAINING PIPELINE — Rebuilding and retraining the universal classifier")
     logger.info("="*60)
 
     try:
-        # Step 1: Build datasets from step logs
-        logger.info("\n[TRAIN STEP 1]: Building datasets from step logs…")
-        dataset_results = build_datasets()
-        if dataset_results:
-            logger.info(f"[DATASETS BUILT]: {len(dataset_results)} challenge types")
-            for key, count in dataset_results.items():
-                logger.info(f"  - '{key}': +{count} samples")
-        else:
-            logger.warning("[DATASETS]: No new datasets built — not enough step logs collected yet.")
+        logger.info("\n[TRAIN STEP 1]: Building universal dataset (new step logs only are embedded)…")
+        n_samples = build_universal_dataset()
+        if not n_samples:
+            logger.warning("[DATASET]: No accepted step logs to train on yet — run more scrapes first.")
             return
+        logger.info(f"[DATASET]: {n_samples} samples")
 
-        # Step 2: Train classifiers
-        logger.info("\n[TRAIN STEP 2]: Training classifiers…")
-        trained_keys = train_all()
-        if trained_keys:
-            logger.info(f"[CLASSIFIERS TRAINED]: {len(trained_keys)} models")
-            for key in trained_keys:
-                logger.info(f"  - '{key}'")
-            logger.info("\n✓ Training complete! Trained models will be used in next scrape run.")
+        logger.info("\n[TRAIN STEP 2]: Training universal classifier (previous model kept as *.prev.pkl)…")
+        if train_universal():
+            logger.info("\n✓ Training complete! The new model is used from the next scrape run.")
         else:
-            logger.warning("[TRAIN]: No classifiers trained — datasets lack sufficient samples per class.")
-            logger.info(f"   (Need >= 10 samples per class; build more step logs by running more scrapes)")
+            logger.warning("[TRAIN]: Classifier not trained — not enough samples per class yet.")
 
     except Exception as e:
         logger.error(f"[TRAIN ERROR]: {e}")
@@ -1740,8 +1730,10 @@ if __name__ == "__main__":
     import sys
 
     if len(sys.argv) > 1 and sys.argv[1] not in ("batch",):
-        # Single BL mode: python wanhai_scraper.py 025G700424
+        # Single BL mode: python wanhai_scraper.py 025G700424 [Train=YES]
         asyncio.run(scrape_wanhai_bl_single(sys.argv[1]))
+        if any(arg.lower() == "train=yes" for arg in sys.argv[2:]):
+            run_training_pipeline()
     else:
         # Batch mode: python wanhai_scraper.py [batch] [input] [output] [Train=YES]
         # Examples:

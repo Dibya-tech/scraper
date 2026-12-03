@@ -40,8 +40,10 @@ try:
 except ImportError:
     pass
 
+import pickle
+
 from .config import (STEP_LOGS_DIR, EXTERNAL_DATA_DIR, UNIVERSAL_DATASET_PATH,
-                     CLIP_DIM, FEATURE_DIM)
+                     UNIVERSAL_EMBED_CACHE, CLIP_DIM, FEATURE_DIM)
 from .tile_extractor import extract_tiles_from_file
 
 # ── CLIP (shared singleton) ───────────────────────────────────────────────────
@@ -177,8 +179,16 @@ def _build_from_step_logs() -> tuple[np.ndarray, np.ndarray]:
     the answer (1) and unclicked tiles are not (0). Failed challenges are skipped
     because the verdict doesn't say which page or tile was wrong.
     """
-    _load_clip()
     from PIL import Image
+
+    # Embeddings of a finalized step never change, so cache them per log_id and only
+    # run CLIP on logs added since the last build.
+    try:
+        with open(UNIVERSAL_EMBED_CACHE, "rb") as f:
+            cache: dict = pickle.load(f)
+    except Exception:
+        cache = {}
+    new_embedded = 0
 
     X_list, y_list = [], []
     logs_processed = 0
@@ -204,27 +214,40 @@ def _build_from_step_logs() -> tuple[np.ndarray, np.ndarray]:
         if not challenge_text:
             continue
 
-        tiles = extract_tiles_from_file(png_path)
-        if len(tiles) != 9:
-            continue
-
-        # Query embedding: use reference image if available (image-image mode),
-        # otherwise fall back to challenge text embedding
-        is_img_mode = meta.get("is_image_mode", False)
-        ref_png_path = os.path.join(STEP_LOGS_DIR, f"{meta['log_id']}_ref.png")
-        if is_img_mode and os.path.exists(ref_png_path):
-            ref_pil = Image.open(ref_png_path).convert("RGB")
-            query_emb = _embed_image(ref_pil)
+        cached = cache.get(meta["log_id"])
+        if cached is not None and cached[0].shape == (9, CLIP_DIM) and cached[1].shape == (CLIP_DIM,):
+            tile_embs, query_emb = cached
         else:
-            query_emb = _embed_text(challenge_text)
+            tiles = extract_tiles_from_file(png_path)
+            if len(tiles) != 9:
+                continue
+            _load_clip()
+            # Query embedding: use reference image if available (image-image mode),
+            # otherwise fall back to challenge text embedding
+            is_img_mode = meta.get("is_image_mode", False)
+            ref_png_path = os.path.join(STEP_LOGS_DIR, f"{meta['log_id']}_ref.png")
+            if is_img_mode and os.path.exists(ref_png_path):
+                query_emb = _embed_image(Image.open(ref_png_path).convert("RGB"))
+            else:
+                query_emb = _embed_text(challenge_text)
+            tile_embs = np.stack([_embed_image(t) for t in tiles])
+            cache[meta["log_id"]] = (tile_embs, query_emb)
+            new_embedded += 1
+            if new_embedded % 25 == 0:
+                with open(UNIVERSAL_EMBED_CACHE, "wb") as f:
+                    pickle.dump(cache, f)
 
         clicked = set(meta.get("clicked_tiles") or [])
-        for tile_idx, tile_pil in enumerate(tiles):
-            tile_emb = _embed_image(tile_pil)
-            X_list.append(_make_feature(tile_emb, query_emb))
+        for tile_idx in range(9):
+            X_list.append(_make_feature(tile_embs[tile_idx], query_emb))
             y_list.append(1 if (tile_idx + 1) in clicked else 0)
 
         logs_processed += 1
+
+    if new_embedded:
+        with open(UNIVERSAL_EMBED_CACHE, "wb") as f:
+            pickle.dump(cache, f)
+        print(f"[UNIDATA]: Embedded {new_embedded} new steps (rest from cache).")
 
     if not X_list:
         print("[UNIDATA]: No step log samples found.")
@@ -233,7 +256,7 @@ def _build_from_step_logs() -> tuple[np.ndarray, np.ndarray]:
     X = np.array(X_list, dtype=np.float32)
     y = np.array(y_list, dtype=np.int32)
     pos = int(y.sum())
-    print(f"[UNIDATA]: Step logs — {logs_processed} steps → {len(y)} samples ({pos} pos, {len(y)-pos} neg)")
+    print(f"[UNIDATA]: Step logs - {logs_processed} steps -> {len(y)} samples ({pos} pos, {len(y)-pos} neg)")
     return X, y
 
 
@@ -269,7 +292,7 @@ def build_universal_dataset(negatives_per_positive: int = 3) -> int:
 
     np.savez_compressed(UNIVERSAL_DATASET_PATH, X=X, y=y)
     pos = int(y.sum())
-    print(f"\n[UNIDATA]: Saved {len(y)} samples ({pos} pos, {len(y)-pos} neg) → {UNIVERSAL_DATASET_PATH}")
+    print(f"\n[UNIDATA]: Saved {len(y)} samples ({pos} pos, {len(y)-pos} neg) -> {UNIVERSAL_DATASET_PATH}")
     return len(y)
 
 

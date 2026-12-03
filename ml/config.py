@@ -17,6 +17,7 @@ for _d in (STEP_LOGS_DIR, DATASETS_DIR, MODELS_DIR, EXTERNAL_DATA_DIR):
 # Universal model path (single model for all challenge types)
 UNIVERSAL_MODEL_PATH    = os.path.join(MODELS_DIR, "universal_classifier.pkl")
 UNIVERSAL_DATASET_PATH  = os.path.join(DATASETS_DIR, "universal_dataset.npz")
+UNIVERSAL_EMBED_CACHE   = os.path.join(DATASETS_DIR, "universal_embed_cache.pkl")
 
 # CLIP embedding dimension for ViT-L-14
 CLIP_DIM = 768
