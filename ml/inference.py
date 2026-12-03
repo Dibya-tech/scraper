@@ -67,7 +67,7 @@ def predict_from_embeddings(
     if query_emb is None:
         return None
 
-    # Build 1536-dim feature per tile: [tile_emb, query_emb, elementwise_product]
+    # Build 2304-dim feature per tile: [tile_emb, query_emb, elementwise_product]
     q = query_emb.astype(np.float32)
     features = np.stack([
         np.concatenate([t.astype(np.float32), q, t.astype(np.float32) * q])

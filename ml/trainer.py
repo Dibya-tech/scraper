@@ -94,7 +94,7 @@ def train_all(key_filter: str | None = None) -> list[str]:
     """Train classifiers for all challenge keys that have enough data."""
     trained = []
     for fname in os.listdir(DATASETS_DIR):
-        if not fname.endswith(".npz"):
+        if not fname.endswith(".npz") or fname == "universal_dataset.npz":
             continue
         key = fname[:-4].replace("_", " ")
         if key_filter and key_filter.lower() not in key.lower():

@@ -74,6 +74,11 @@ except ImportError:
     def build_datasets(*a, **kw): return {}
     def train_all(*a, **kw): return []
 
+try:
+    from ml.label_drafter import draft_labels
+except ImportError:
+    def draft_labels(*a, **kw): return None
+
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -256,6 +261,35 @@ def _expand_query_labels(query: str) -> list[str]:
     ]
 
 
+_POOL_EMB_CACHE: dict = {}
+
+
+def _encode_texts(strs: list):
+    tokens = _clip_tokenizer(strs)
+    with torch.no_grad():
+        f = _clip_model.encode_text(tokens)
+        return f / f.norm(dim=-1, keepdim=True)
+
+
+def _pooled_negatives(bare_pos: list, sim_cutoff: float = 0.85) -> list:
+    """Negatives pooled from every curated challenge type (this site's real distractors),
+    minus anything CLIP-close to a positive so a true match is never used as a distractor."""
+    pool = []
+    for v in CHALLENGE_LABELS.values():
+        if v.get("positive"):
+            pool += v.get("negative", [])
+    posset = {p.lower() for p in bare_pos}
+    pool = [w for w in dict.fromkeys(pool) if w.lower() not in posset]
+    if not pool:
+        return []
+    ck = tuple(pool)
+    if ck not in _POOL_EMB_CACHE:
+        _POOL_EMB_CACHE[ck] = _encode_texts([f"a photo of {w}" for w in pool])
+    pos_f = _encode_texts([f"a photo of {w}" for w in bare_pos])
+    keep = ((_POOL_EMB_CACHE[ck] @ pos_f.T).max(dim=1).values < sim_cutoff).tolist()
+    return [w for w, k in zip(pool, keep) if k]
+
+
 def _auto_seed_challenge_key(challenge_text: str) -> str:
     """
     If the challenge text matches no known key, create a skeleton entry in
@@ -345,12 +379,22 @@ def clip_score_tiles(tile_pils: list, challenge_text: str, ref_pil=None) -> tupl
         # Unknown challenge type — expand query into several variants and use
         # universal distractors as negatives. Auto-seed for future vote accumulation.
         query = _build_text_query(challenge_text)
-        pos_labels = _expand_query_labels(query)
-        neg_labels = UNIVERSAL_NEGATIVES
-        bare_pos = pos_labels  # keep full "a photo of …" strings as label names
-        bare_neg = neg_labels
+        drafted = draft_labels(query)
+        if drafted:
+            bare_pos, draft_neg = drafted
+            pooled = _pooled_negatives(bare_pos)
+            bare_neg = pooled if len(pooled) >= 5 else draft_neg
+            pos_labels = [f"a photo of {l}" for l in bare_pos]
+            neg_labels = [f"a photo of {l}" for l in bare_neg]
+            logger.info(f"[LABELS]: drafted via Groq for '{query}' ({'pooled site negatives' if bare_neg is pooled else 'Groq negatives'}) "
+                        f"— review and add to labels.json to curate")
+        else:
+            pos_labels = _expand_query_labels(query)
+            neg_labels = UNIVERSAL_NEGATIVES
+            bare_pos = pos_labels  # keep full "a photo of …" strings as label names
+            bare_neg = neg_labels
         label_key = _auto_seed_challenge_key(challenge_text)
-        logger.info(f"[CLIP MODE]: fallback expanded '{query}' ({len(pos_labels)}pos / {len(neg_labels)}neg)")
+        logger.info(f"[CLIP MODE]: fallback '{query}' ({len(pos_labels)}pos / {len(neg_labels)}neg)")
 
     all_labels = pos_labels + neg_labels
     tokens = _clip_tokenizer(all_labels)
@@ -449,7 +493,8 @@ def ask_ollama(prompt: str) -> str:
 _TEXT_THRESHOLDS = {"things you can drink from": 0.014}
 
 
-def pick_tiles(scores: list, is_image_mode: bool = False, threshold: float = 0.0) -> list:
+def pick_tiles(scores: list, is_image_mode: bool = False, threshold: float = 0.0,
+               use_otsu: bool = False) -> list:
     """
     Select the matching tiles from their CLIP similarity scores.
 
@@ -482,6 +527,16 @@ def pick_tiles(scores: list, is_image_mode: bool = False, threshold: float = 0.0
         margin_cut = sum(1 for _, s in indexed if s >= max_score - 0.13)
         final_cut = max(best_cut, margin_cut)
         final_cut = max(2, min(final_cut, 9))
+    elif use_otsu:
+        # Uncurated labels leave the zero point uncalibrated (score > 0 picks the wrong
+        # count), so split the sorted scores at the best two-cluster boundary instead.
+        best_v, final_cut = -1.0, best_cut
+        for i in range(1, n):
+            top = [s for _, s in indexed[:i]]
+            rest = [s for _, s in indexed[i:]]
+            v = i * (n - i) * (sum(top) / i - sum(rest) / (n - i)) ** 2
+            if v > best_v:
+                best_v, final_cut = v, i
     else:
         # Raw contrastive score > 0 means the tile is closer to a positive label
         # than to every curated distractor. 9/9 positive means the negatives don't
@@ -660,8 +715,10 @@ def solve_single_captcha_page(
         target_tiles = pick_tiles(scores, is_image_mode=True)
         logger.info(f"[SELECT via gap+margin]: Tiles {target_tiles}")
     else:
+        curated = bool(CHALLENGE_LABELS.get(challenge_key, {}).get("positive"))
         target_tiles = pick_tiles(scores, is_image_mode=False,
-                                  threshold=_TEXT_THRESHOLDS.get(challenge_key, 0.0))
+                                  threshold=_TEXT_THRESHOLDS.get(challenge_key, 0.0),
+                                  use_otsu=not curated)
         logger.info(f"[SELECT via pos>neg]: Tiles {target_tiles}")
 
     if not target_tiles:

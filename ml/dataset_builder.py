@@ -65,8 +65,6 @@ def _embed_tiles(model, preprocess, tile_pils: list) -> np.ndarray:
                     feat = model.encode_image(t)
                     feat = feat / feat.norm(dim=-1, keepdim=True)
                     embeddings.append(feat.squeeze(0).cpu().numpy().astype(np.float32))
-            if batch_end % 50 == 0 or batch_end == len(tile_pils):
-                print(f"  [Embedded {batch_end}/{len(tile_pils)} tiles]", flush=True)
         except Exception as e:
             print(f"  [ERROR in batch {batch_start}-{batch_end}]: {e}", flush=True)
             raise
@@ -91,7 +89,7 @@ def build_datasets(key_filter: str | None = None) -> dict[str, int]:
         except Exception:
             continue
 
-        if meta.get("outcome") is None:
+        if meta.get("label_version", 1) < 2 or meta.get("outcome") != "accepted":
             continue
         key = meta.get("challenge_key")
         if not key:
@@ -113,13 +111,7 @@ def build_datasets(key_filter: str | None = None) -> dict[str, int]:
         X_list: list[np.ndarray] = []
         y_list: list[int] = []
 
-        # Load existing dataset if present (incremental builds)
         npz_path = os.path.join(DATASETS_DIR, f"{_safe_name(key)}.npz")
-        if os.path.exists(npz_path):
-            prev = np.load(npz_path)
-            X_list.append(prev["X"])
-            y_list.extend(prev["y"].tolist())
-            print(f"  Loaded existing {len(y_list)} samples.")
 
         new_count = 0
         for meta in entries:
@@ -142,15 +134,7 @@ def build_datasets(key_filter: str | None = None) -> dict[str, int]:
                 tile_num = tile_idx + 1
                 is_clicked = tile_num in clicked
 
-                if outcome == "accepted":
-                    label = 1 if is_clicked else 0
-                elif outcome == "rejected":
-                    if is_clicked:
-                        label = 0  # clicked and wrong
-                    else:
-                        continue   # unclicked on rejected step = unlabeled, skip
-                else:
-                    continue
+                label = 1 if is_clicked else 0
 
                 X_list.append(embeddings[tile_idx:tile_idx + 1])
                 y_list.append(label)
