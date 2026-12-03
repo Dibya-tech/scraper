@@ -70,8 +70,6 @@ Settings fixed in code:
 |---|---|
 | [ml/dataset_builder.py](ml/dataset_builder.py), [ml/trainer.py](ml/trainer.py) | Manual tools that build per-challenge models. The scraper never loads those models |
 | [ml/external_data_importer.py](ml/external_data_importer.py) | Optional download of public datasets. Needs the `datasets` package for HuggingFace sources |
-| [label_verifier.py](label_verifier.py) | Manual label audit using local Ollama models. It reads `feedback.json`, which no code writes |
-| [build_gold_labeler.py](build_gold_labeler.py) | Manual tool that builds an HTML page for hand-labelling grids |
 | `wanhai_local_model_qwen2.5-1.5b.py` | Older copy of the solver |
 
 Inside `wanhai_scraper.py`, the function `ask_ollama` and the setting `STAGE2_MODEL` are never used.

@@ -21,10 +21,8 @@ openpyxl>=3.0.0
 # HTTP (Groq label drafting in ml/label_drafter.py; GROQ_API_KEY and HF_TOKEN go in .env)
 requests>=2.28.0
 
-# Optional — only needed for these extras:
-#   ollama   -> label_verifier.py (local Ollama audit pass)
+# Optional — only needed for this extra:
 #   datasets -> ml/external_data_importer.py (HuggingFace external datasets)
-# ollama>=0.1.0
 # datasets>=2.14.0
 
 # Note: torch installation may be OS/GPU specific.
