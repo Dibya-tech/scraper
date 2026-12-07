@@ -65,6 +65,12 @@ def _clean(items) -> list[str]:
     return list(dict.fromkeys(out))[:_MAX_PHRASES]
 
 
+def _skip(challenge_key: str, reason: str):
+    """Print why no Groq draft was made, then return None."""
+    print(f"[GROQ]: no draft for '{challenge_key[:80]}': {reason}")
+    return None
+
+
 def draft_labels(challenge_key: str) -> tuple[list[str], list[str]] | None:
     cache = _load_cache()
     if challenge_key in cache:
@@ -74,12 +80,18 @@ def draft_labels(challenge_key: str) -> tuple[list[str], list[str]] | None:
     global _blocked_until
     api_key = os.getenv("GROQ_API_KEY")
     now = time.time()
-    if not api_key or now < _blocked_until or now < _failed_until.get(challenge_key, 0):
-        return None
+    if not api_key:
+        return _skip(challenge_key, "GROQ_API_KEY is not set in this environment")
+    if now < _blocked_until:
+        return _skip(challenge_key, f"rate-limited by Groq for {_blocked_until - now:.0f}s more")
+    if now < _failed_until.get(challenge_key, 0):
+        return _skip(challenge_key, "cooling down after an earlier failure for this key")
     while _recent_calls and now - _recent_calls[0] > 60:
         _recent_calls.popleft()
-    if len(_recent_calls) >= _MAX_CALLS_PER_MIN or _tokens_today() >= _DAILY_TOKEN_CAP:
-        return None
+    if len(_recent_calls) >= _MAX_CALLS_PER_MIN:
+        return _skip(challenge_key, f"per-minute cap of {_MAX_CALLS_PER_MIN} reached")
+    if _tokens_today() >= _DAILY_TOKEN_CAP:
+        return _skip(challenge_key, f"daily token cap of {_DAILY_TOKEN_CAP} reached")
 
     prompt = (
         f'An image-grid captcha asks to select tiles matching: "{challenge_key[:120]}". '
@@ -104,18 +116,18 @@ def draft_labels(challenge_key: str) -> tuple[list[str], list[str]] | None:
             except ValueError:
                 wait = 60.0
             _blocked_until = time.time() + wait
-            return None
+            return _skip(challenge_key, f"Groq returned HTTP 429, waiting {wait:.0f}s")
         r.raise_for_status()
         body = r.json()
         _add_tokens(int(body.get("usage", {}).get("total_tokens", 0)))
         out = json.loads(body["choices"][0]["message"]["content"])
         pos, neg = _clean(out.get("positive")), _clean(out.get("negative"))
-    except Exception:
+    except Exception as e:
         _failed_until[challenge_key] = time.time() + _FAIL_COOLDOWN_S
-        return None
+        return _skip(challenge_key, f"request or parse error ({e.__class__.__name__}: {e})")
     if len(pos) < 3 or len(neg) < 3:
         _failed_until[challenge_key] = time.time() + _FAIL_COOLDOWN_S
-        return None
+        return _skip(challenge_key, f"reply had too few usable phrases ({len(pos)} pos, {len(neg)} neg)")
 
     cache[challenge_key] = {"positive": pos, "negative": neg}
     with open(CACHE_PATH, "w", encoding="utf-8") as f:

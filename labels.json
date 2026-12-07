@@ -404,19 +404,19 @@
         "neg": 70
       },
       "a cup": {
-        "pos": 189,
+        "pos": 278,
         "neg": 189
       },
       "a can": {
-        "pos": 33,
+        "pos": 35,
         "neg": 65
       },
       "a thermos": {
-        "pos": 149,
+        "pos": 189,
         "neg": 75
       },
       "a flask": {
-        "pos": 17,
+        "pos": 24,
         "neg": 20
       },
       "a pitcher": {
@@ -428,7 +428,7 @@
         "neg": 93
       },
       "a water bottle": {
-        "pos": 20,
+        "pos": 27,
         "neg": 23
       },
       "a wine glass": {
@@ -440,7 +440,7 @@
         "neg": 4
       },
       "a bottle": {
-        "pos": 63,
+        "pos": 93,
         "neg": 24
       },
       "a jug": {
@@ -461,31 +461,31 @@
       },
       "a warehouse shelf": {
         "pos": 0,
-        "neg": 81
+        "neg": 138
       },
       "an envelope": {
         "pos": 0,
-        "neg": 285
+        "neg": 376
       },
       "a shopping bag": {
         "pos": 0,
-        "neg": 74
+        "neg": 79
       },
       "a cardboard box": {
         "pos": 0,
-        "neg": 87
+        "neg": 206
       },
       "a sponge": {
         "pos": 0,
-        "neg": 58
+        "neg": 59
       },
       "a candle": {
         "pos": 0,
-        "neg": 44
+        "neg": 45
       },
       "a basket": {
         "pos": 0,
-        "neg": 6
+        "neg": 7
       },
       "a plate": {
         "pos": 0,
@@ -580,7 +580,7 @@
       },
       "a sponge": {
         "pos": 1,
-        "neg": 96
+        "neg": 105
       },
       "a hammer": {
         "pos": 1,
@@ -640,7 +640,7 @@
       },
       "a pan": {
         "pos": 0,
-        "neg": 6
+        "neg": 8
       },
       "a coin": {
         "pos": 1,
@@ -655,39 +655,39 @@
         "neg": 0
       },
       "a mason jar": {
-        "pos": 41,
+        "pos": 42,
         "neg": 226
       },
       "a cup": {
-        "pos": 31,
-        "neg": 78
+        "pos": 58,
+        "neg": 83
       },
       "a bottle": {
-        "pos": 185,
-        "neg": 100
+        "pos": 298,
+        "neg": 102
       },
       "a drinking glass": {
         "pos": 16,
-        "neg": 10
+        "neg": 11
       },
       "a beer mug": {
-        "pos": 136,
+        "pos": 188,
         "neg": 72
       },
       "a mug": {
-        "pos": 69,
+        "pos": 94,
         "neg": 40
       },
       "a jug": {
-        "pos": 16,
+        "pos": 23,
         "neg": 48
       },
       "a thermos": {
-        "pos": 26,
+        "pos": 27,
         "neg": 21
       },
       "a pitcher": {
-        "pos": 3,
+        "pos": 4,
         "neg": 7
       },
       "a water bottle": {
@@ -703,16 +703,16 @@
         "neg": 8
       },
       "a can": {
-        "pos": 14,
-        "neg": 11
+        "pos": 16,
+        "neg": 12
       },
       "a flask": {
-        "pos": 6,
-        "neg": 3
+        "pos": 11,
+        "neg": 9
       },
       "a wooden cutting board": {
         "pos": 0,
-        "neg": 191
+        "neg": 311
       },
       "a wicker basket": {
         "pos": 0,
@@ -720,23 +720,23 @@
       },
       "a shopping bag": {
         "pos": 0,
-        "neg": 65
+        "neg": 74
       },
       "a basket": {
         "pos": 0,
-        "neg": 19
+        "neg": 158
       },
       "a cutting board": {
         "pos": 0,
-        "neg": 12
+        "neg": 72
       },
       "a wooden board": {
         "pos": 0,
-        "neg": 4
+        "neg": 9
       },
       "a plate": {
         "pos": 0,
-        "neg": 11
+        "neg": 15
       },
       "a fork": {
         "pos": 0,
@@ -748,7 +748,11 @@
       },
       "a cardboard box": {
         "pos": 0,
-        "neg": 4
+        "neg": 16
+      },
+      "a tumbler": {
+        "pos": 2,
+        "neg": 0
       }
     }
   },
@@ -804,7 +808,7 @@
       },
       "a sponge": {
         "pos": 0,
-        "neg": 75
+        "neg": 81
       },
       "a pan": {
         "pos": 2,
@@ -871,11 +875,11 @@
         "neg": 0
       },
       "a pastry": {
-        "pos": 88,
+        "pos": 89,
         "neg": 80
       },
       "a donut": {
-        "pos": 410,
+        "pos": 639,
         "neg": 283
       },
       "a pie": {
@@ -887,7 +891,7 @@
         "neg": 6
       },
       "a bagel": {
-        "pos": 33,
+        "pos": 60,
         "neg": 30
       },
       "a muffin": {
@@ -895,7 +899,7 @@
         "neg": 1
       },
       "a scone": {
-        "pos": 5,
+        "pos": 6,
         "neg": 4
       },
       "a cookie": {
@@ -924,31 +928,31 @@
       },
       "a spiral notebook": {
         "pos": 0,
-        "neg": 74
+        "neg": 184
       },
       "a mop": {
         "pos": 0,
-        "neg": 3
+        "neg": 66
       },
       "a notepad": {
         "pos": 0,
-        "neg": 284
+        "neg": 374
       },
       "a notebook": {
         "pos": 0,
-        "neg": 23
+        "neg": 93
       },
       "a mop bucket": {
         "pos": 0,
-        "neg": 104
+        "neg": 128
       },
       "a sock": {
         "pos": 0,
-        "neg": 18
+        "neg": 28
       },
       "a cleaning mop": {
         "pos": 0,
-        "neg": 107
+        "neg": 146
       },
       "a boot": {
         "pos": 0,
@@ -964,11 +968,15 @@
       },
       "a wooden chair": {
         "pos": 0,
-        "neg": 1
+        "neg": 4
       },
       "a binder": {
         "pos": 0,
-        "neg": 2
+        "neg": 12
+      },
+      "a bucket": {
+        "pos": 0,
+        "neg": 1
       }
     }
   },
@@ -1024,7 +1032,7 @@
         "neg": 0
       },
       "a game controller": {
-        "pos": 590,
+        "pos": 719,
         "neg": 349
       },
       "a tablet": {
@@ -1052,7 +1060,7 @@
         "neg": 16
       },
       "a laptop": {
-        "pos": 2,
+        "pos": 3,
         "neg": 10
       },
       "a drone": {
@@ -1069,11 +1077,11 @@
       },
       "a ruler": {
         "pos": 0,
-        "neg": 56
+        "neg": 68
       },
       "a wooden chair": {
         "pos": 0,
-        "neg": 230
+        "neg": 307
       },
       "a chair": {
         "pos": 0,
@@ -1085,7 +1093,7 @@
       },
       "a spanner": {
         "pos": 0,
-        "neg": 44
+        "neg": 104
       },
       "a fork": {
         "pos": 0,
@@ -1093,11 +1101,11 @@
       },
       "a wrench": {
         "pos": 0,
-        "neg": 161
+        "neg": 169
       },
       "a wooden ruler": {
         "pos": 0,
-        "neg": 214
+        "neg": 264
       },
       "a socket wrench": {
         "pos": 0,
@@ -1113,11 +1121,11 @@
       },
       "a hammer": {
         "pos": 0,
-        "neg": 3
+        "neg": 4
       },
       "a cup": {
         "pos": 0,
-        "neg": 4
+        "neg": 8
       },
       "a hand tool": {
         "pos": 0,
@@ -1128,6 +1136,286 @@
         "neg": 2
       },
       "a plate": {
+        "pos": 0,
+        "neg": 1
+      }
+    }
+  },
+  "food from a bakery": {
+    "positive": [],
+    "negative": [],
+    "counts": {
+      "a photo of text": {
+        "pos": 0,
+        "neg": 50
+      },
+      "a photo of a food from a bakery object": {
+        "pos": 28,
+        "neg": 4
+      },
+      "a photo of a food from a bakery": {
+        "pos": 4,
+        "neg": 0
+      },
+      "a photo of a car": {
+        "pos": 0,
+        "neg": 2
+      },
+      "a photo of food from a bakery equipment": {
+        "pos": 0,
+        "neg": 2
+      },
+      "a pan": {
+        "pos": 0,
+        "neg": 8
+      },
+      "a croissant": {
+        "pos": 190,
+        "neg": 4
+      },
+      "a book": {
+        "pos": 0,
+        "neg": 38
+      },
+      "a drill": {
+        "pos": 0,
+        "neg": 4
+      },
+      "a candle": {
+        "pos": 0,
+        "neg": 4
+      },
+      "a bucket": {
+        "pos": 0,
+        "neg": 69
+      },
+      "a notebook": {
+        "pos": 0,
+        "neg": 51
+      },
+      "a sock": {
+        "pos": 0,
+        "neg": 24
+      },
+      "a hand tool": {
+        "pos": 0,
+        "neg": 4
+      },
+      "a person": {
+        "pos": 0,
+        "neg": 8
+      },
+      "a cardboard box": {
+        "pos": 0,
+        "neg": 10
+      },
+      "a cup": {
+        "pos": 0,
+        "neg": 37
+      },
+      "a binder": {
+        "pos": 0,
+        "neg": 21
+      },
+      "a pastry": {
+        "pos": 13,
+        "neg": 1
+      },
+      "a roller": {
+        "pos": 0,
+        "neg": 3
+      },
+      "a mop bucket": {
+        "pos": 0,
+        "neg": 5
+      },
+      "a roll": {
+        "pos": 0,
+        "neg": 2
+      },
+      "pliers": {
+        "pos": 0,
+        "neg": 5
+      },
+      "a lamp": {
+        "pos": 0,
+        "neg": 3
+      },
+      "a shopping bag": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a spiral notebook": {
+        "pos": 0,
+        "neg": 16
+      },
+      "a danish": {
+        "pos": 0,
+        "neg": 2
+      },
+      "a broom": {
+        "pos": 0,
+        "neg": 11
+      },
+      "a brush": {
+        "pos": 0,
+        "neg": 12
+      },
+      "a scone": {
+        "pos": 5,
+        "neg": 2
+      },
+      "a truck": {
+        "pos": 0,
+        "neg": 5
+      },
+      "a boot": {
+        "pos": 0,
+        "neg": 2
+      },
+      "a loaf of bread": {
+        "pos": 4,
+        "neg": 0
+      },
+      "a warehouse shelf": {
+        "pos": 0,
+        "neg": 1
+      },
+      "an envelope": {
+        "pos": 0,
+        "neg": 3
+      },
+      "a sponge": {
+        "pos": 0,
+        "neg": 6
+      },
+      "a robot": {
+        "pos": 0,
+        "neg": 2
+      },
+      "a mop": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a basket": {
+        "pos": 0,
+        "neg": 2
+      },
+      "a camera": {
+        "pos": 0,
+        "neg": 4
+      },
+      "a phone": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a wooden ruler": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a car": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a glass bottle": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a ruler": {
+        "pos": 0,
+        "neg": 2
+      },
+      "a notepad": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a wooden board": {
+        "pos": 0,
+        "neg": 3
+      },
+      "a brownie": {
+        "pos": 0,
+        "neg": 1
+      }
+    }
+  },
+  "objects that light up when you push a button": {
+    "positive": [],
+    "negative": [],
+    "counts": {
+      "a lamp": {
+        "pos": 51,
+        "neg": 7
+      },
+      "a broom": {
+        "pos": 0,
+        "neg": 77
+      },
+      "a sock": {
+        "pos": 1,
+        "neg": 60
+      },
+      "a mop": {
+        "pos": 0,
+        "neg": 7
+      },
+      "a desk lamp": {
+        "pos": 68,
+        "neg": 0
+      },
+      "a cleaning mop": {
+        "pos": 0,
+        "neg": 6
+      },
+      "a sofa": {
+        "pos": 1,
+        "neg": 40
+      },
+      "a yoga mat": {
+        "pos": 2,
+        "neg": 2
+      },
+      "a car": {
+        "pos": 0,
+        "neg": 10
+      },
+      "a sponge": {
+        "pos": 0,
+        "neg": 5
+      },
+      "a nightlight": {
+        "pos": 6,
+        "neg": 6
+      },
+      "a plate": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a bird": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a boot": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a wooden chair": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a cup": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a headlamp": {
+        "pos": 1,
+        "neg": 0
+      },
+      "a table lamp": {
+        "pos": 38,
+        "neg": 1
+      },
+      "a cat": {
         "pos": 0,
         "neg": 1
       }

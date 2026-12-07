@@ -96,7 +96,6 @@ MAX_STEPS    = 10
 
 TEMP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "temp")
 os.makedirs(TEMP_DIR, exist_ok=True)
-
 # ── Stage 1: CLIP ViT-B/32 loaded once at startup ────────────────────────────
 
 _clip_model      = None
@@ -357,7 +356,7 @@ def clip_score_tiles(tile_pils: list, challenge_text: str, ref_pil=None) -> tupl
             scores.append(round(score, 4))
             raw_embeddings.append(f.squeeze(0).cpu().numpy().astype(_np.float32))
             # Classify tile so feedback can log wrong labels as negatives
-            lbl, _, _ = classify_image(pil)
+            lbl, _, _ = classify_image(pil, img_feat=f)
             tile_labels_img.append(lbl)
         label_key = _match_challenge_key(challenge_text)
         embeddings = _np.stack(raw_embeddings)
@@ -451,16 +450,26 @@ _REF_LABELS = [
 ]
 
 
-def classify_image(pil_img, label: str = "image") -> tuple:
-    """Use CLIP to identify what an image shows. Returns (top_label, score, top3_str)."""
+_REF_TEXT_FEATS = None   # text embeddings of _REF_LABELS, computed once
+
+
+def classify_image(pil_img, label: str = "image", img_feat=None) -> tuple:
+    """Use CLIP to identify what an image shows. Returns (top_label, score, top3_str).
+
+    img_feat: optional precomputed L2-normalised (1, D) image feature, to skip a second encode.
+    """
+    global _REF_TEXT_FEATS
     _load_clip()
-    tokens = _clip_tokenizer(_REF_LABELS)
     with torch.no_grad():
-        text_feats = _clip_model.encode_text(tokens)
-        text_feats = text_feats / text_feats.norm(dim=-1, keepdim=True)
-        img_t = _clip_preprocess(pil_img).unsqueeze(0)
-        img_feat = _clip_model.encode_image(img_t)
-        img_feat = img_feat / img_feat.norm(dim=-1, keepdim=True)
+        if _REF_TEXT_FEATS is None:
+            tokens = _clip_tokenizer(_REF_LABELS)
+            tf = _clip_model.encode_text(tokens)
+            _REF_TEXT_FEATS = tf / tf.norm(dim=-1, keepdim=True)
+        text_feats = _REF_TEXT_FEATS
+        if img_feat is None:
+            img_t = _clip_preprocess(pil_img).unsqueeze(0)
+            img_feat = _clip_model.encode_image(img_t)
+            img_feat = img_feat / img_feat.norm(dim=-1, keepdim=True)
         sims = (img_feat @ text_feats.T)[0]
     top = sims.topk(3)
     labels = [_REF_LABELS[top.indices[i].item()] for i in range(3)]
@@ -875,7 +884,6 @@ class ShipmentData:
     final_destination: Optional[RoutingPoint] = None
     totals: str = ""
     containers: List[ContainerData] = field(default_factory=list)
-    screenshot: Optional[bytes] = None
 
 
 # ── Scraper ──────────────────────────────────────────────────────────────
@@ -889,17 +897,10 @@ class WanhaiScraper:
         self.browser = None
         self.page: Optional[Page] = None
 
-    def take_screenshot(self, target_page: Optional[Page] = None) -> Optional[bytes]:
-        page = target_page or self.page
-        if not page:
-            return None
-        try:
-            return page.screenshot(full_page=True)
-        except Exception as e:
-            logger.warning(f"Screenshot failed: {e}")
-            return None
-
     def initialize_browser(self):
+        # Load CLIP before the browser opens so the slow model load cannot eat the
+        # captcha / page timeouts. Cached after the first call, so batches load it once.
+        _load_clip()
         logger.info("Launching browser via SeleniumBase CDP...")
         self.sb = sb_cdp.Chrome(locale="en")
         endpoint_url = self.sb.get_endpoint_url()
@@ -1331,14 +1332,13 @@ class WanhaiScraper:
 
     def scrape_shipment(
         self, tracking_number: str
-    ) -> Tuple[Optional[ShipmentData], Optional[str], Optional[bytes]]:
+    ) -> Tuple[Optional[ShipmentData], Optional[str]]:
         """
-        Returns (shipment, content, screenshot):
-          - genuine failure (never reached the details page): (None, None, screenshot)
-          - reached details page but no data extracted:        (None, "<no data msg>", screenshot)
-          - success with data:                                 (ShipmentData, content, screenshot)
+        Returns (shipment, content):
+          - genuine failure (never reached the details page): (None, None)
+          - reached details page but no data extracted:        (None, "<no data msg>")
+          - success with data:                                 (ShipmentData, content)
         """
-        details_tab = None
         try:
             self.initialize_browser()
             details_tab = self.navigate_and_submit(tracking_number)
@@ -1350,34 +1350,24 @@ class WanhaiScraper:
                 shipment = self.extract_shipment_data(tracking_number, details_tab)
                 shipment.containers = self.extract_containers(details_tab)
 
-                # Take screenshot of the details_tab instead of the default page
-                shipment.screenshot = self.take_screenshot(details_tab)
-
                 content = ShipmentFormatter.format(shipment)
                 logger.info(f"WANHAI scraping completed successfully for {tracking_number}")
-                return shipment, content, shipment.screenshot
+                return shipment, content
             except Exception as e:
                 logger.warning(f"Reached details page but no data extracted for {tracking_number}: {e}")
-                screenshot = self.take_screenshot(details_tab)
-                return None, f"No data found for BL number {tracking_number}.", screenshot
+                return None, f"No data found for BL number {tracking_number}."
 
         except BLDataUnavailableError as e:
             logger.warning(f"[{tracking_number}] {e}")
-            screenshot = self.take_screenshot() if self.page else None
-            return None, str(e), screenshot
+            return None, str(e)
 
         except Exception as e:
             logger.error(f"Critical error scraping WANHAI {tracking_number}: {e}")
             # Never reached the details page — this is a genuine failure.
-            screenshot = self.take_screenshot(details_tab) if details_tab else self.take_screenshot()
-            return None, None, screenshot
+            return None, None
 
         finally:
             self._cleanup()
-
-    def scrape(self, tracking_number: str) -> Tuple[Optional[str], Optional[bytes]]:
-        _shipment, content, screenshot = self.scrape_shipment(tracking_number)
-        return content, screenshot
 
     def _cleanup(self):
         if self.playwright:
@@ -1596,23 +1586,23 @@ def shipment_to_excel(shipment: ShipmentData, path: str) -> None:
 
 # ── Public entry point ───────────────────────────────────────────────────
 
-async def scrape_wanhai_bl(bl_number: str) -> Tuple[Optional[str], Optional[bytes]]:
+async def scrape_wanhai_bl(bl_number: str) -> Tuple[Optional[ShipmentData], Optional[str]]:
     scraper = WanhaiScraper()
-    return await asyncio.to_thread(scraper.scrape, bl_number)
+    return await asyncio.to_thread(scraper.scrape_shipment, bl_number)
 
 
-async def scrape_wanhai_bl_single(bl_number: str) -> None:
-    """Scrape a single BL number and print the result (dev/debug helper)."""
-    result, screenshot_bytes = await scrape_wanhai_bl(bl_number)
+async def scrape_wanhai_bl_single(bl_number: str, out_dir: str = "output") -> None:
+    """Scrape a single BL number, print the result, and save the Excel file like batch mode does."""
+    shipment, result = await scrape_wanhai_bl(bl_number)
 
-    if screenshot_bytes:
-        logger.info("Displaying screenshot")
+    if shipment is not None and shipment_has_data(shipment):
+        os.makedirs(out_dir, exist_ok=True)
+        excel_path = os.path.join(out_dir, f"{_safe_filename(bl_number)}.xlsx")
         try:
-            import io as _io
-            img = Image.open(_io.BytesIO(screenshot_bytes))
-            img.show()
-        except Exception:
-            pass
+            shipment_to_excel(shipment, excel_path)
+            logger.info(f"[SAVED EXCEL]: {excel_path}")
+        except Exception as e:
+            logger.warning(f"Excel write failed: {e}")
 
     if result:
         logger.info("=== SCRAPING SUCCESS ===")
@@ -1686,7 +1676,7 @@ def run_batch(input_path: str = "bl_num.txt", out_dir: str = "output", enable_tr
         status, data_available, note = "Failure", "No", ""
         try:
             scraper = WanhaiScraper()
-            shipment, content, _screenshot = scraper.scrape_shipment(bl)
+            shipment, content = scraper.scrape_shipment(bl)
 
             if content is None:
                 status, data_available, note = "Failure", "No", "Did not reach details page"

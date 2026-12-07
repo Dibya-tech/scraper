@@ -22,7 +22,7 @@ The first run downloads the CLIP ViT-L-14 model (about 600 MB).
 
 | Command | What it does |
 |---|---|
-| `python wanhai_scraper.py <BL>` | One B/L number. Prints the result and shows a screenshot if there is one |
+| `python wanhai_scraper.py <BL>` | One B/L number. Prints the result and saves `output/<BL>.xlsx` when data is found |
 | `python wanhai_scraper.py <BL> Train=YES` | Same, then retrains the classifier |
 | `python wanhai_scraper.py` | Batch with defaults: reads `bl_num.txt`, writes to `output/` |
 | `python wanhai_scraper.py batch <input> <outdir>` | Batch with your own paths |
