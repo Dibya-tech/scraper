@@ -25,3 +25,14 @@ ml/step_logs/
 output/
 test_output/
 *.png
+
+# Runtime caches, usage counters and extra outputs
+ml/drafted_labels*.json
+ml/groq_usage.json
+ml/nvidia_usage.json
+output_*/
+scraper_required.zip
+research_notes/
+reports/
+SUMMARY.md
+ml/datasets/

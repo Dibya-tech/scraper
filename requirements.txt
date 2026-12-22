@@ -1,10 +1,9 @@
-# Requirements for both scrapers: wanhai_scraper.py (Groq drafting) and
-# wanhai_scraper_nvidia.py (NVIDIA drafting). One install covers both.
+# Requirements for wanhai_scraper.py and the ml/ tools.
 #   pip install -r requirements.txt
 #
 # Secrets go in .env, never in this file:
-#   GROQ_API_KEY=...      used by wanhai_scraper.py (ml/label_drafter.py)
-#   NVIDIA_API_KEY=...    used by wanhai_scraper_nvidia.py and nvidia_test.py
+#   NVIDIA_API_KEY=...    first label drafter (ml/label_drafter_nvidia.py), also nvidia_test.py
+#   GROQ_API_KEY=...      fallback label drafter (ml/label_drafter.py)
 #   NVIDIA_MODEL=...      optional, overrides the default NVIDIA model
 #   HF_TOKEN=...          optional, read by huggingface_hub for CLIP weight downloads
 #

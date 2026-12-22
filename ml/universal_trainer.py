@@ -11,7 +11,6 @@ Usage:
     python -m ml.universal_trainer
 """
 import os
-import sys
 import shutil
 import pickle
 import numpy as np

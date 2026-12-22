@@ -8,11 +8,10 @@ Restructured to follow the same architecture as the Maersk scraper:
   - logging instead of print
   - async-facing wrapper (scrape_wanhai_bl) running sync CDP via asyncio.to_thread
 
-CAPTCHA solving is handled by a local two-stage hCaptcha solver merged in from
-wanhai_local_model_qwen2.5-1.5b.py:
-  - Stage 1: CLIP ViT-B/32 (open_clip, CPU) scores each tile.
-  - Stage 2: deterministic gap/margin tile selection (optional Ollama/ML blend).
-SeleniumBase's built-in solver is kept as a fallback.
+CAPTCHA solving is handled by a local hCaptcha solver: CLIP ViT-L-14 scores each tile,
+with the trained universal classifier blended in for image-mode challenges. For challenge
+types with no curated labels, the phrases CLIP compares against are drafted by an LLM:
+NVIDIA first (NVIDIA_API_KEY), Groq if that fails (GROQ_API_KEY), built-in phrases otherwise.
 """
 
 import asyncio
@@ -64,9 +63,7 @@ try:
     from ml import save_step_log, finalize_step_log, predict_from_embeddings, is_trained
     from ml.universal_dataset_builder import build_universal_dataset
     from ml.universal_trainer import train_universal
-    _ML_AVAILABLE = True
 except ImportError:
-    _ML_AVAILABLE = False
     def save_step_log(*a, **kw): return None
     def finalize_step_log(*a, **kw): pass
     def predict_from_embeddings(*a, **kw): return None
@@ -74,10 +71,27 @@ except ImportError:
     def build_universal_dataset(*a, **kw): return 0
     def train_universal(*a, **kw): return False
 
+# Label drafters, tried in this order
+_DRAFTERS = []
 try:
-    from ml.label_drafter import draft_labels
+    from ml.label_drafter_nvidia import draft_labels as _draft_nvidia
+    _DRAFTERS.append(("NVIDIA", _draft_nvidia))
 except ImportError:
-    def draft_labels(*a, **kw): return None
+    pass
+try:
+    from ml.label_drafter import draft_labels as _draft_groq
+    _DRAFTERS.append(("Groq", _draft_groq))
+except ImportError:
+    pass
+
+
+def draft_labels(challenge_key: str):
+    """Return (provider, positive, negative) from the first drafter that succeeds, or None."""
+    for provider, drafter in _DRAFTERS:
+        drafted = drafter(challenge_key)
+        if drafted:
+            return provider, drafted[0], drafted[1]
+    return None
 
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -90,13 +104,9 @@ logger = logging.getLogger(__name__)
 
 import json as _json
 
-STAGE2_MODEL = "phi3.5:3.8b"
-OLLAMA_URL   = "http://localhost:11434/api/generate"
 MAX_STEPS    = 10
 
-TEMP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "temp")
-os.makedirs(TEMP_DIR, exist_ok=True)
-# ── Stage 1: CLIP ViT-B/32 loaded once at startup ────────────────────────────
+# ── Stage 1: CLIP ViT-L-14 loaded once, before the browser starts ────────────
 
 _clip_model      = None
 _clip_preprocess = None
@@ -121,7 +131,6 @@ def _load_clip():
 # ── Label datalake — loaded from disk, updated by feedback ───────────────────
 
 LABELS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "labels.json")
-_MIN_FEEDBACK_COUNT = 3   # votes needed before a label is promoted
 
 
 def _load_labels() -> dict:
@@ -380,12 +389,12 @@ def clip_score_tiles(tile_pils: list, challenge_text: str, ref_pil=None) -> tupl
         query = _build_text_query(challenge_text)
         drafted = draft_labels(query)
         if drafted:
-            bare_pos, draft_neg = drafted
+            provider, bare_pos, draft_neg = drafted
             pooled = _pooled_negatives(bare_pos)
             bare_neg = pooled if len(pooled) >= 5 else draft_neg
             pos_labels = [f"a photo of {l}" for l in bare_pos]
             neg_labels = [f"a photo of {l}" for l in bare_neg]
-            logger.info(f"[LABELS]: drafted via Groq for '{query}' ({'pooled site negatives' if bare_neg is pooled else 'Groq negatives'}) "
+            logger.info(f"[LABELS]: drafted via {provider} for '{query}' ({'pooled site negatives' if bare_neg is pooled else 'drafted negatives'})"
                         f"— review and add to labels.json to curate")
         else:
             pos_labels = _expand_query_labels(query)
@@ -478,25 +487,7 @@ def classify_image(pil_img, label: str = "image", img_feat=None) -> tuple:
     return labels[0], scores_top[0], top3_str
 
 
-# ── Stage 2: local LLM tile selector (via Ollama) ────────────────────────────
-
-def ask_ollama(prompt: str) -> str:
-    import requests
-    resp = requests.post(
-        OLLAMA_URL,
-        json={
-            "model":   STAGE2_MODEL,
-            "prompt":  prompt,
-            "stream":  False,
-            "options": {"temperature": 0, "num_predict": 64},
-        },
-        timeout=30,
-    )
-    resp.raise_for_status()
-    return resp.json().get("response", "").strip()
-
-
-# ── Fallback: gap + margin tile selector ─────────────────────────────────────
+# ── Tile selection: gap + margin / Otsu / sign rules ─────────────────────────
 
 # Per-prompt score cutoffs fitted on 11 gold grids; confirm on fresh live batches.
 _TEXT_THRESHOLDS = {"things you can drink from": 0.014}
@@ -578,27 +569,15 @@ def solve_single_captcha_page(
     except (TargetClosedError, PlaywrightError):
         return _no_data
 
-    # ── Screenshot body + cache grid bbox before any slow work ──
+    # ── Cache grid bbox before any slow work ──
     try:
-        body_bytes = challenge_context.locator("body").first.screenshot()
-        grid_box   = grid_el.bounding_box()
+        grid_box = grid_el.bounding_box()
     except (TargetClosedError, PlaywrightError):
         return _no_data
 
     if not grid_box:
         logger.warning("[GRID ERROR]: Could not get grid bounding box.")
         return _no_data
-
-    tile_h = int(grid_box["height"] / 3)
-    tile_w = int(grid_box["width"]  / 3)
-    gx     = int(grid_box["x"])
-    gy     = int(grid_box["y"])
-
-    ts        = datetime.now().strftime("%Y%m%d_%H%M%S")
-    save_path = os.path.join(TEMP_DIR, f"{ts}_step{step}_attempt{attempt}.png")
-    with open(save_path, "wb") as f:
-        f.write(body_bytes)
-    logger.info(f"[SAVED]: {save_path}")
 
     # ── Read challenge prompt text from DOM ──
     challenge_text = ""
@@ -692,7 +671,7 @@ def solve_single_captcha_page(
 
     # Update log stub now that we have challenge_key and challenge_text
     if _ml_log_id:
-        from ml.step_logger import finalize_step_log as _fsl, STEP_LOGS_DIR as _sld
+        from ml.step_logger import STEP_LOGS_DIR as _sld
         import json as _json, os as _os
         _jp = _os.path.join(_sld, f"{_ml_log_id}.json")
         if _os.path.exists(_jp):

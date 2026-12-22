@@ -67,9 +67,6 @@ STAGE2_MODEL = "phi3.5:3.8b"
 OLLAMA_URL   = "http://localhost:11434/api/generate"
 MAX_STEPS    = 10
 
-TEMP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "temp")
-os.makedirs(TEMP_DIR, exist_ok=True)
-
 # ── Stage 1: CLIP ViT-B/32 loaded once at startup ────────────────────────────
 
 _clip_model     = None
@@ -526,12 +523,6 @@ def solve_single_captcha_page(
     gx     = int(grid_box["x"])
     gy     = int(grid_box["y"])
 
-    ts        = datetime.now().strftime("%Y%m%d_%H%M%S")
-    save_path = os.path.join(TEMP_DIR, f"{ts}_step{step}_attempt{attempt}.png")
-    with open(save_path, "wb") as f:
-        f.write(body_bytes)
-    print(f"[SAVED]: {save_path}")
-
     # ── Read challenge prompt text from DOM ──
     challenge_text = ""
     for sel in [
@@ -624,7 +615,7 @@ def solve_single_captcha_page(
 
     # Update log stub now that we have challenge_key and challenge_text
     if _ml_log_id:
-        from ml.step_logger import finalize_step_log as _fsl, STEP_LOGS_DIR as _sld
+        from ml.step_logger import STEP_LOGS_DIR as _sld
         import json as _json, os as _os
         _jp = _os.path.join(_sld, f"{_ml_log_id}.json")
         if _os.path.exists(_jp):

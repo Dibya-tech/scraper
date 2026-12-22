@@ -22,6 +22,7 @@ Usage:
 import os
 import sys
 import json
+import time
 import numpy as np
 
 import ctypes as _ctypes
@@ -103,7 +104,6 @@ def _query_variants(class_name: str) -> list[str]:
 
 def _load_external_embeddings() -> dict[str, np.ndarray]:
     """Load all pre-computed embedding caches from external_data/."""
-    import pickle
     all_embs: dict[str, np.ndarray] = {}
     for fname in os.listdir(EXTERNAL_DATA_DIR):
         if not fname.endswith("_embeddings.pkl"):
@@ -171,6 +171,40 @@ def _build_from_external(all_embs: dict[str, np.ndarray],
 
 
 # ── Source 2: Live step logs ──────────────────────────────────────────────────
+
+def _delete_unusable_logs(min_age_s: int = 3600) -> None:
+    """
+    Delete step logs that can never be trained on (rejected, never finalized, old
+    label format, or no prompt text): the JSON, grid PNG and reference PNG.
+    Recent files are kept, because a scraper that is still running may not have
+    recorded their verdict yet.
+    """
+    pages = 0
+    for fname in os.listdir(STEP_LOGS_DIR):
+        if not fname.endswith(".json"):
+            continue
+        json_path = os.path.join(STEP_LOGS_DIR, fname)
+        try:
+            with open(json_path, "r", encoding="utf-8") as f:
+                meta = json.load(f)
+        except Exception:
+            continue
+
+        if (meta.get("label_version", 1) >= 2 and meta.get("outcome") == "accepted"
+                and meta.get("challenge_text")):
+            continue
+        if time.time() - os.path.getmtime(json_path) < min_age_s:
+            continue
+
+        base = json_path[:-len(".json")]
+        for path in (f"{base}.png", f"{base}_ref.png", json_path):
+            if os.path.exists(path):
+                os.remove(path)
+        pages += 1
+
+    if pages:
+        print(f"[UNIDATA]: Deleted {pages} unusable step logs.")
+
 
 def _build_from_step_logs() -> tuple[np.ndarray, np.ndarray]:
     """
@@ -278,6 +312,7 @@ def build_universal_dataset(negatives_per_positive: int = 3) -> int:
             y_parts.append(y_ext)
 
     # Source 2: live step logs
+    _delete_unusable_logs()
     X_live, y_live = _build_from_step_logs()
     if len(y_live) > 0:
         X_parts.append(X_live)
