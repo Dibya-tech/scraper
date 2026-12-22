@@ -38,7 +38,7 @@ try:
 except ImportError:
     pass
 
-from .config import EXTERNAL_DATA_DIR, CLIP_DIM
+from .config import EXTERNAL_DATA_DIR
 
 # ── Dataset definitions ───────────────────────────────────────────────────────
 

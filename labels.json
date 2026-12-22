@@ -1170,12 +1170,12 @@
         "neg": 8
       },
       "a croissant": {
-        "pos": 190,
+        "pos": 194,
         "neg": 4
       },
       "a book": {
         "pos": 0,
-        "neg": 38
+        "neg": 39
       },
       "a drill": {
         "pos": 0,
@@ -1187,7 +1187,7 @@
       },
       "a bucket": {
         "pos": 0,
-        "neg": 69
+        "neg": 71
       },
       "a notebook": {
         "pos": 0,
@@ -1195,7 +1195,7 @@
       },
       "a sock": {
         "pos": 0,
-        "neg": 24
+        "neg": 25
       },
       "a hand tool": {
         "pos": 0,
@@ -1211,11 +1211,11 @@
       },
       "a cup": {
         "pos": 0,
-        "neg": 37
+        "neg": 40
       },
       "a binder": {
         "pos": 0,
-        "neg": 21
+        "neg": 22
       },
       "a pastry": {
         "pos": 13,
@@ -1262,7 +1262,7 @@
         "neg": 12
       },
       "a scone": {
-        "pos": 5,
+        "pos": 7,
         "neg": 2
       },
       "a truck": {
@@ -1334,8 +1334,12 @@
         "neg": 3
       },
       "a brownie": {
-        "pos": 0,
+        "pos": 2,
         "neg": 1
+      },
+      "a pie": {
+        "pos": 1,
+        "neg": 0
       }
     }
   },
@@ -1349,11 +1353,11 @@
       },
       "a broom": {
         "pos": 0,
-        "neg": 77
+        "neg": 84
       },
       "a sock": {
         "pos": 1,
-        "neg": 60
+        "neg": 62
       },
       "a mop": {
         "pos": 0,
@@ -1365,7 +1369,7 @@
       },
       "a cleaning mop": {
         "pos": 0,
-        "neg": 6
+        "neg": 7
       },
       "a sofa": {
         "pos": 1,
@@ -1381,7 +1385,7 @@
       },
       "a sponge": {
         "pos": 0,
-        "neg": 5
+        "neg": 7
       },
       "a nightlight": {
         "pos": 6,
@@ -1412,10 +1416,52 @@
         "neg": 0
       },
       "a table lamp": {
-        "pos": 38,
+        "pos": 44,
         "neg": 1
       },
       "a cat": {
+        "pos": 0,
+        "neg": 1
+      }
+    }
+  },
+  "animals that can be found at home as pets": {
+    "positive": [],
+    "negative": [],
+    "counts": {
+      "a canary": {
+        "pos": 8,
+        "neg": 0
+      },
+      "a plate": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a chair": {
+        "pos": 1,
+        "neg": 9
+      },
+      "a camera": {
+        "pos": 0,
+        "neg": 4
+      },
+      "a person": {
+        "pos": 0,
+        "neg": 5
+      },
+      "a table": {
+        "pos": 0,
+        "neg": 12
+      },
+      "a parrot": {
+        "pos": 12,
+        "neg": 0
+      },
+      "a truck": {
+        "pos": 0,
+        "neg": 1
+      },
+      "a cardboard box": {
         "pos": 0,
         "neg": 1
       }

@@ -14,7 +14,7 @@ import os
 import pickle
 import numpy as np
 
-from .config import (UNIVERSAL_MODEL_PATH, SCORE_BLEND_WEIGHT, FEATURE_DIM)
+from .config import (UNIVERSAL_MODEL_PATH, SCORE_BLEND_WEIGHT)
 
 _universal_model = None
 _universal_meta: dict = {}

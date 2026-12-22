@@ -18,3 +18,10 @@ __pycache__/
 # Generated ML artifacts
 ml/datasets/universal_embed_cache.pkl
 ml/models/*.prev.pkl
+
+# Portable copy for the VM (contains .env)
+scraper_required/
+ml/step_logs/
+output/
+test_output/
+*.png

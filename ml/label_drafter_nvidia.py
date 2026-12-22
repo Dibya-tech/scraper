@@ -1,11 +1,11 @@
 """
 ml/label_drafter_nvidia.py - draft positive/negative CLIP label lists for an unknown challenge type
-using an NVIDIA-hosted LLM. Used by wanhai_scraper_nvidia.py in place of the Groq drafter.
+using an NVIDIA-hosted LLM. wanhai_scraper.py tries this first and Groq second.
 
 CLIP stays the primary scorer; this module only writes the phrases CLIP compares tiles against.
 Drafts are cached in drafted_labels_nvidia.json (never written to labels.json, whose lists are
 hand-curated). Any failure (no key, rate limit, network, bad reply) prints the reason and returns
-None, so the caller falls back to generic labels.
+None, so the caller tries Groq next.
 
 .env:
     NVIDIA_API_KEY=nvapi-...
@@ -115,7 +115,7 @@ def draft_labels(challenge_key: str):
             json={"model": os.getenv("NVIDIA_MODEL", DEFAULT_MODEL), "temperature": 0,
                   "max_tokens": _MAX_TOKENS,
                   "messages": [{"role": "user", "content": prompt}]},
-            timeout=120,
+            timeout=45,   # a captcha page expires, so leave time for the Groq fallback
         )
         if r.status_code == 429:
             try:

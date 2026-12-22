@@ -2,14 +2,13 @@
 
 Looks up Wan Hai bill-of-lading (B/L) numbers on the carrier's tracking site and saves the shipment data to Excel. The site shows an hCaptcha first, so the scraper solves it locally with a CLIP vision model. No paid captcha service is involved.
 
-There are two versions of the scraper. They are identical except for the service that writes label phrases for captcha prompts the scraper has not seen before:
+When a captcha prompt is new, an LLM writes the phrases CLIP compares the tiles against. CLIP still scores every tile. The drafter order is:
 
-| Scraper | Label drafting by | Key in `.env` |
-|---|---|---|
-| [wanhai_scraper.py](wanhai_scraper.py) | Groq | `GROQ_API_KEY` |
-| [wanhai_scraper_nvidia.py](wanhai_scraper_nvidia.py) | An NVIDIA-hosted model | `NVIDIA_API_KEY` |
+1. NVIDIA (`NVIDIA_API_KEY`)
+2. Groq (`GROQ_API_KEY`), if NVIDIA gives no draft
+3. Built-in phrases, if both fail
 
-CLIP scores the tiles in both. The LLM only drafts phrases for new prompts, and the scraper works without it (see [New prompts](#new-prompts-and-label-drafting)).
+See [New prompts](#new-prompts-and-label-drafting).
 
 ## Contents
 
@@ -31,7 +30,7 @@ CLIP scores the tiles in both. The LLM only drafts phrases for new prompts, and 
 
 **Prerequisites:** Python 3.10, Google Chrome, and about 2 GB of free disk space (the CLIP model is about 600 MB). A GPU is not needed. The test machine was CPU-only with 32 GB of RAM.
 
-1. Install the dependencies. One file covers both scrapers:
+1. Install the dependencies:
 
    ```cmd
    pip install -r requirements.txt
@@ -40,11 +39,11 @@ CLIP scores the tiles in both. The LLM only drafts phrases for new prompts, and 
 2. Create a `.env` file next to the scripts. It is not tracked by git:
 
    ```
-   GROQ_API_KEY=your_groq_key
    NVIDIA_API_KEY=your_nvidia_key
+   GROQ_API_KEY=your_groq_key
    ```
 
-   You only need the key for the scraper you run. Without a key the scraper still works, using built-in phrases for new prompts.
+   Both keys are optional. A missing key skips that drafter.
 
 3. Run one B/L number:
 
@@ -58,8 +57,6 @@ The first run downloads the CLIP ViT-L-14 model. Later runs load it from the loc
 
 ## Commands
 
-Both scrapers take the same arguments. Replace `wanhai_scraper.py` with `wanhai_scraper_nvidia.py` to use NVIDIA.
-
 | Command | What it does |
 |---|---|
 | `python wanhai_scraper.py <BL>` | One B/L number. Prints the result and saves `output/<BL>.xlsx` when data is found |
@@ -71,29 +68,29 @@ Both scrapers take the same arguments. Replace `wanhai_scraper.py` with `wanhai_
 - There is no `single` keyword. Any first argument other than `batch` is treated as the B/L number.
 - `Train=YES` is case-insensitive. In batch mode it must come after the input and output paths.
 - Input file: one B/L number per line. Lines starting with `#` are skipped. Save it as UTF-8 **without** a BOM.
-- Use a different output folder for each scraper if you want to compare them, for example `output_nvidia`.
 - Training is off by default. Only add `Train=YES` when you want to rebuild the model (see [training](#automatic-learning-and-training)).
 
 Settings fixed in code:
 
 | Setting | Value | Where |
 |---|---|---|
-| Maximum challenge pages per captcha (`MAX_STEPS`) | 10 | both scrapers |
-| Tile threshold for "things you can drink from" | 0.014 (others 0) | both scrapers |
+| Maximum challenge pages per captcha (`MAX_STEPS`) | 10 | `wanhai_scraper.py` |
+| Tile threshold for "things you can drink from" | 0.014 (others 0) | `wanhai_scraper.py` |
 | CLIP weight when blending with the classifier | 0.8 | `ml/config.py` |
 | Minimum samples per class to train | 10 | `ml/config.py` |
 | Groq limits | 20 calls per minute, 150,000 tokens per day | `ml/label_drafter.py` |
 | NVIDIA limits | 20 calls per minute, no token cap (usage is only counted) | `ml/label_drafter_nvidia.py` |
+| Request timeout per draft | NVIDIA 45 s, Groq 20 s | both drafters |
 | Wait after a failed draft for the same prompt | 10 minutes | both drafters |
 
 ## Configuration
 
-Settings come from `.env`. The scrapers load it when they start, so restart a running scraper after you change it. A variable that is already set in your terminal wins over `.env`.
+Settings come from `.env`. The scraper loads it when it starts, so restart a running scraper after you change it. A variable that is already set in your terminal wins over `.env`.
 
 | Variable | Used by | Required |
 |---|---|---|
-| `GROQ_API_KEY` | `wanhai_scraper.py` | Optional. Without it, new prompts use built-in phrases |
-| `NVIDIA_API_KEY` | `wanhai_scraper_nvidia.py`, `nvidia_test.py` | Optional for the scraper, required for the test tool |
+| `NVIDIA_API_KEY` | First drafter, `nvidia_test.py` | Optional for the scraper, required for the test tool |
+| `GROQ_API_KEY` | Fallback drafter | Optional |
 | `NVIDIA_MODEL` | NVIDIA drafter and test tool | Optional. Default `nvidia/nemotron-3.5-super-vl-120b-a12b` |
 | `HF_TOKEN` | Hugging Face download library | Optional. Not read by this code. It only applies to the CLIP download |
 
@@ -105,12 +102,11 @@ NVIDIA publishes no per-model rate limit. The commonly reported free-tier figure
 
 | File | Role |
 |---|---|
-| [wanhai_scraper.py](wanhai_scraper.py) | Scraper with Groq label drafting: browser, captcha solver, site scraping, CSV and Excel output |
-| [wanhai_scraper_nvidia.py](wanhai_scraper_nvidia.py) | The same scraper with NVIDIA label drafting. Also has the unused Ollama code and unused locals removed |
-| [nvidia_test.py](nvidia_test.py) | Standalone tool to try an NVIDIA model on one captcha grid image. Not used by the scrapers |
+| [wanhai_scraper.py](wanhai_scraper.py) | The scraper: browser, captcha solver, site scraping, CSV and Excel output |
+| [nvidia_test.py](nvidia_test.py) | Standalone tool to try an NVIDIA model on one captcha grid image. Not used by the scraper |
 | [bl_num.txt](bl_num.txt) | The batch input list |
 
-### Shared by both scrapers
+### Used on every run
 
 | File | Role |
 |---|---|
@@ -120,7 +116,7 @@ NVIDIA publishes no per-model rate limit. The commonly reported free-tier figure
 | [ml/config.py](ml/config.py) | Shared paths and constants |
 | [ml/models/universal_classifier.pkl](ml/models) | The trained classifier (committed to git) |
 
-### Label drafters (one per scraper)
+### Label drafters (NVIDIA first, then Groq)
 
 | File | Role | Cache and usage files (not in git) |
 |---|---|---|
@@ -135,16 +131,14 @@ NVIDIA publishes no per-model rate limit. The commonly reported free-tier figure
 | [ml/tile_extractor.py](ml/tile_extractor.py) | Cuts a saved grid image into 9 tiles |
 | [ml/universal_trainer.py](ml/universal_trainer.py) | Trains the classifier and saves `ml/models/universal_classifier.pkl` |
 
-### Not used by either scraper
+### Not used by the scraper
 
 | File | What it is |
 |---|---|
-| [ml/dataset_builder.py](ml/dataset_builder.py), [ml/trainer.py](ml/trainer.py) | Manual tools that build per-challenge models. The scrapers never load those models |
+| [ml/dataset_builder.py](ml/dataset_builder.py), [ml/trainer.py](ml/trainer.py) | Manual tools that build per-challenge models. The scraper never loads those models |
 | [ml/external_data_importer.py](ml/external_data_importer.py) | Optional download of public datasets. Needs the `datasets` package |
 | `wanhai_local_model_qwen2.5-1.5b.py` | Older copy of the solver |
 | `test_input.txt`, `test_output/` | A small sample input and an old results file |
-
-In `wanhai_scraper.py`, the function `ask_ollama` and the setting `STAGE2_MODEL` are never used. They are removed in the NVIDIA version.
 
 ## How a run works
 
@@ -195,11 +189,11 @@ With a reference image, a new prompt is not added to `labels.json` and no LLM is
 Without a reference image:
 
 - The prompt is added to `labels.json` with empty lists, so it can collect vote counts. A prompt with empty lists still counts as new, so drafting runs for it until a draft is cached.
-- The scraper asks the LLM once per new prompt and caches the answer. Later pages with the same prompt reuse the cache, but the log line `[LABELS]: drafted via Groq` or `drafted via NVIDIA` prints on every use, not only on the call.
+- The scraper asks NVIDIA first and caches the answer. Groq is asked only if NVIDIA gives no draft. Each drafter has its own cache. The log line `[LABELS]: drafted via NVIDIA` or `drafted via Groq` names the source and prints on every use, not only on the call.
 - The LLM returns about 15 positive and 18 negative phrases. The scraper keeps the positives and replaces the negatives with the pooled ones.
-- If drafting is skipped or fails, the scraper prints why and falls back to the built-in phrases:
-  - `[GROQ]: no draft for '<prompt>': <reason>`
+- If a drafter is skipped or fails, it prints why and the next option is tried:
   - `[NVIDIA]: no draft for '<prompt>': <reason>`
+  - `[GROQ]: no draft for '<prompt>': <reason>`
 - To make a prompt curated, review the draft and add positive and negative lists to `labels.json` by hand. Runs never change those lists.
 
 The NVIDIA model reasons before it answers, so the first draft for a prompt takes about 16 seconds. The Groq draft takes about 2 seconds. This happens once per prompt.
@@ -226,11 +220,9 @@ python nvidia_test.py grid.png "Select all common pets kept at home" --expect 1,
 |---|---|
 | Save every captcha page to `ml/step_logs/` | Every run |
 | Add vote counts to `labels.json` after accepted challenges | Every run |
-| Draft labels for new prompts | Every run, when the scraper's API key is set |
+| Draft labels for new prompts | Every run, when an API key is set |
 | Rebuild the dataset and retrain the universal classifier | Only with `Train=YES` |
 | Add new curated label lists | Never. This is manual |
-
-Both scrapers share `labels.json`, the step logs, the dataset and the classifier. Runs of the NVIDIA version also add to the same training data.
 
 With `Train=YES`:
 
@@ -250,9 +242,8 @@ The Groq and NVIDIA drafts are not training data. The drafted phrases are only r
 | Excel file per B/L with data (summary, routing, containers, milestones) | `<outdir>/<BL>.xlsx` (single runs use `output/`) |
 | Batch summary, rewritten after every B/L | `<outdir>/batch_results_<timestamp>.csv` |
 | Captcha pages for training | `ml/step_logs/` |
-| Captcha screenshots | `temp/` |
 
-The scrapers no longer save page screenshots or failure screenshots.
+The scraper no longer saves page screenshots or failure screenshots.
 
 ## Troubleshooting
 
@@ -261,7 +252,7 @@ The scrapers no longer save page screenshots or failure screenshots.
 | `[GROQ]` or `[NVIDIA]`: `HTTP 401 ... Unauthorized` | The key is wrong, expired or revoked. Create a new key and update `.env`. Then restart the scraper, because `.env` is read once at start |
 | Still 401 after updating `.env` | Your terminal may have an old key set. `.env` does not replace an existing variable. Run `Remove-Item Env:GROQ_API_KEY` (or `NVIDIA_API_KEY`) in PowerShell and start again |
 | `[...]: no draft ... NVIDIA_API_KEY is not set` | The key is missing from `.env`, or the file is not next to the script |
-| `[NVIDIA]: no draft ... empty reply` | The model spent its whole token budget reasoning. The drafter retries after 10 minutes. Meanwhile it uses the built-in phrases |
+| `[NVIDIA]: no draft ... empty reply` | The model spent its whole token budget reasoning. The drafter retries after 10 minutes. Meanwhile Groq is used |
 | `HTTP 429` | Rate limit. The drafter waits for the time NVIDIA or Groq gives, then retries |
 | No Excel file for a B/L | The site had no data. Look for `Over O/B date` in the log. It is a valid result, not an error |
 | `Could not find 'B/L Data' or 'Booking Data' link` | The result page had no B/L link after the captcha passed. The cause is not known. The same B/L numbers have succeeded on other runs, so it can be intermittent. Run those numbers again |
@@ -276,7 +267,9 @@ Label matching is by substring. A short key such as `cost` also matches longer w
 
 These are results from test runs on 2026-12-07 on a CPU-only machine. They show behaviour on one afternoon, not guaranteed performance.
 
-**100 B/L batch (Groq scraper, training off).**
+These runs used two separate scripts, before they were merged into one. The fallback chain itself has not been measured.
+
+**100 B/L batch (Groq drafting, training off).**
 
 | Measure | Result |
 |---|---|
@@ -294,7 +287,7 @@ These are results from test runs on 2026-12-07 on a CPU-only machine. They show 
 
 All 18 captcha failures were text-mode prompts. On "light up", failed pages tended to select too many tiles (4.9 on average against 3.8 on passed pages).
 
-**NVIDIA version, first 20 B/L numbers of the same list.** 20 of 20 succeeded and 3 of 23 captcha attempts failed. The Groq run of the same 20 numbers had 4 failures (3 missing-link, 1 browser closed) and 5 failed attempts out of 24. The numbers that failed before all passed, but those failures happened after the captcha, so they are unrelated to the drafter. The two runs also happened hours apart. The test is too small to say one drafter is better.
+**NVIDIA drafting, first 20 B/L numbers of the same list.** 20 of 20 succeeded and 3 of 23 captcha attempts failed. The Groq run of the same 20 numbers had 4 failures (3 missing-link, 1 browser closed) and 5 failed attempts out of 24. The numbers that failed before all passed, but those failures happened after the captcha, so they are unrelated to the drafter. The two runs also happened hours apart. The test is too small to say one drafter is better.
 
 **Offline comparisons on saved grids.**
 
@@ -310,7 +303,7 @@ These saved grids cover only drink, bakery and battery prompts, which the curate
 - Accuracy on new challenge types is clearly lower than on curated ones. In an offline test that held out four types, Groq drafts with pooled negatives chose the exact tile set about 54% of the time, against 77% for curated lists.
 - Drafted lists can include look-alikes of the answer. For "common pets kept at home", both drafters let snow leopards through because the negatives contain no wild animals. Adding such negatives needs a manual change to `labels.json`.
 - The universal classifier did not beat plain CLIP on challenge types it had not seen, and it is used only for reference-image challenges. Its validation score splits individual tiles at random, so it is likely optimistic.
-- The cause of the missing-link failures is not known, and the scrapers no longer save failure screenshots.
+- The cause of the missing-link failures is not known, and the scraper no longer saves failure screenshots.
 - Label matching is by substring.
 
 ## Security
